@@ -6,23 +6,22 @@
 
 > Plain-text build & assembly documentation is also included in [`README.txt`](./README.txt).
 
-- **One Unified 3D Model Across All Filaments**: A single caliper-verified 12-part CAD geometry ([`open-x62-assembly.step`](./open-x62-assembly.step) and [`stl/open-x62-*.stl`](./stl)) is shared across every material — filament differences are pre-configured via ready-to-slice **Bambu Lab P1S `.3mf` project files** in [`bambu-p1s/`](./bambu-p1s) with all recommended filament & process settings already embedded.
+- **One Unified 3D Model + One Unified `.3mf` Project**: A single caliper-verified 12-part CAD geometry ([`open-x62-assembly.step`](./open-x62-assembly.step) and [`stl/open-x62-*.stl`](./stl)) and a single ready-to-slice **Bambu Lab P1S `.3mf` project** ([`bambu-p1s/open-x62-p1s.3mf`](./bambu-p1s/open-x62-p1s.3mf)) carry the complete full plate plus **all 3 tuned filament profiles pre-loaded in Slots `1`, `2`, and `3`**.
 - **Zero Firmware Edits**: Preserves stock H-trapezoid rotor shaft coordinates (`Front: (+70.5, ±92.5) mm`, `Rear: (-70.5, ±84.0) mm`, `225.91 mm` diagonal wheelbase).
 - **Locked Power Architecture**: **Single `1× 18650` (`1S1P` direct `3.7 V` high-drain Li-ion, e.g. Molicel P30B / P28A)**.
 - **Watertight Meshes**: Every `.stl` and `.3mf` object mesh is verified at build time for **`0` open edges, `0` non-manifold edges, and `0` degenerate triangles**.
 
 ---
 
-## 1. Ready-to-Slice Bambu Lab P1S `.3mf` Projects (`bambu-p1s/`)
+## 1. All-in-One Ready-to-Slice Bambu Lab P1S Project ([`bambu-p1s/open-x62-p1s.3mf`](./bambu-p1s/open-x62-p1s.3mf))
 
-Open any `.3mf` directly in **Bambu Studio** — all 12 parts are individually selectable objects pre-arranged flat on `Z = 0` on a `Bambu Lab P1S 0.4 nozzle` (`Textured PEI Plate`) with full filament and process overrides embedded:
+Open **[`bambu-p1s/open-x62-p1s.3mf`](./bambu-p1s/open-x62-p1s.3mf)** directly in **Bambu Studio**. It embeds the complete 12-part single-plate [`open-x62-full-plate-p1s.stl`](./stl/open-x62-full-plate-p1s.stl) (`248.55 × 208.59 × 26.20 mm`) centered flat on `Z = 0` at `(128, 128)` on a `Bambu Lab P1S 0.4 nozzle` (`Hardened Steel`, `Textured PEI Plate`, `0.16 mm` layers, `3` Arachne walls, `8%` Gyroid, Avoid Crossing Walls ON, `3 mm` auto-brim, **Supports OFF**) with **all 3 filament profiles pre-loaded into the Filament Rack** — press `1`, `2`, or `3` on the plate object to switch filament and click **Slice**:
 
-| Bambu Studio `.3mf` Project | Target Filament | Embedded Nozzle / Bed / Flow | Embedded Process & Cooling Settings |
-| :--- | :--- | :---: | :--- |
-| **[`open-x62-asa-cf08-p1s.3mf`](./bambu-p1s/open-x62-asa-cf08-p1s.3mf)** | **Polymaker Fiberon ASA-CF08** | `275 °C` / `100 °C` / `0.96` (`12 mm³/s`) | `0.16 mm` layers, `3` Arachne walls, `7%` Gyroid, `0–15%` fan (`0%` aux, enclosed chamber), `5 mm` outer brim, Hardened Steel, **Supports OFF** |
-| **[`open-x62-lw-pla-p1s.3mf`](./bambu-p1s/open-x62-lw-pla-p1s.3mf)** | **Inland Active-Foaming LW-PLA** | `245 °C` (`235 °C` L1) / `60 °C` / **`0.54`** (`4.5 mm³/s`) | `0.20 mm` layers, `3` Arachne walls, `8%` Gyroid, constant `50–60 mm/s` foaming speed, **Avoid Crossing Walls ON**, `0` Z-hop, `20–30%` fan (`0%` aux), **Supports OFF** *(Slot 2 pre-loaded with `202 °C` unfoamed snap profile)* |
-| **[`open-x62-lw-pla-unfoamed-snaps-p1s.3mf`](./bambu-p1s/open-x62-lw-pla-unfoamed-snaps-p1s.3mf)** | **Inland LW-PLA (Unfoamed `202 °C` Snaps)** | `202 °C` / `55 °C` / **`0.98`** (`12 mm³/s`) | Companion 10-clip snap-hardware plate printed **below LW-PLA's `215 °C` foaming threshold** using the *same spool* for crisp `.002"` snap locking |
-| **[`open-x62-pla-pro-p1s.3mf`](./bambu-p1s/open-x62-pla-pro-p1s.3mf)** | **Inland PLA Pro (PLA+)** | `215 °C` (`220 °C` L1) / `55 °C` / `0.98` (`18 mm³/s`) | `0.16 mm` layers, `3` Arachne walls, `8%` Gyroid, `80 / 160 mm/s` walls, `100%` part fan + `70%` aux fan (vent door/top glass), no brim, **Supports OFF** |
+| Filament Slot in [`open-x62-p1s.3mf`](./bambu-p1s/open-x62-p1s.3mf) | Target Filament | Embedded Nozzle / Bed / Flow | Embedded Volumetric Cap, Cooling & Retraction |
+| :---: | :--- | :---: | :--- |
+| **Slot `1`** *(default)* | **Polymaker Fiberon ASA-CF08** | `275 °C` / `100 °C` / `0.96` | `12 mm³/s`, `10–15%` fan (`0%` first `4` layers, `35%` bridge, `0%` aux, enclosed chamber), `0.8 mm` retract, `0.4 mm` Z-hop |
+| **Slot `2`** | **Inland Active-Foaming LW-PLA** | `245 °C` (`235 °C` L1) / `60 °C` / **`0.54`** | **`3.8 mm³/s`** (auto-locks `0.16 mm` extrusion to constant `~55 mm/s` uniform foaming!), `20–30%` fan (`0%` aux), `0.6 mm` retract, **`0` Z-hop** |
+| **Slot `3`** | **Inland PLA Pro (PLA+)** | `215 °C` (`220 °C` L1) / `55 °C` / `0.98` | `18 mm³/s`, `100%` part fan + `70%` aux fan after layer `1` (vent P1S door/top glass), `0.8 mm` retract, `0.4 mm` Z-hop |
 
 ---
 
@@ -30,20 +29,20 @@ Open any `.3mf` directly in **Bambu Studio** — all 12 parts are individually s
 
 ![Open-X62 3-Filament Test Suite](./material-comparison-plots.png)
 
-Evaluated on the exact 12-solid OpenCASCADE B-Rep (`63.089 cm³` total solid volume + `86.5 g` fixed donor X62 drivetrain, gimbal, dual PCBs & Molicel P30B `18650` cell; full data in [`material-comparison-results.json`](./material-comparison-results.json)):
+Evaluated on the exact 12-solid OpenCASCADE B-Rep (`63.003 cm³` total solid volume + `86.5 g` fixed donor X62 drivetrain, gimbal, dual PCBs & Molicel P30B `18650` cell; full data in [`material-comparison-results.json`](./material-comparison-results.json)):
 
-| Engineering Test Metric | Polymaker Fiberon ASA-CF08 | Inland LW-PLA (Foamed + `202 °C` Snaps) | Inland LW-PLA (`100%` Foamed) | Inland PLA Pro (PLA+) |
+| Engineering Test Metric | Slot `1`: Polymaker Fiberon ASA-CF08 | Slot `2`: Inland LW-PLA (Foamed + `202 °C` Snaps) | Slot `2`: Inland LW-PLA (`100%` Foamed) | Slot `3`: Inland PLA Pro (PLA+) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Sliced 12-Part Kit Mass** | **`39.16 g`** | **`27.39 g`** (`-30%`) | **`25.11 g`** (`-36%`) | **`45.81 g`** (`+17%`) |
-| **All-Up Flight Weight (`AUW`)** | `125.66 g` | `113.89 g` | `111.61 g` | `132.31 g` |
+| **Sliced 12-Part Kit Mass** | **`40.06 g`** | **`27.51 g`** (`-31%`) | **`25.22 g`** (`-37%`) | **`46.52 g`** (`+16%`) |
+| **All-Up Flight Weight (`AUW`)** | `126.56 g` | `114.01 g` | `111.72 g` | `133.02 g` |
 | **Arm Tip Stiffness (`k`, sliced)** | **`19.82 N/mm`** | `5.38 N/mm` | `5.38 N/mm` | **`17.29 N/mm`** |
 | **1st Arm Bending Natural Freq** | **`278.9 Hz`** | `147.2 Hz` | `147.2 Hz` | **`259.0 Hz`** |
-| **`4G` Pull-Out Bending Safety Factor** | `62.93×` | `33.17×` | `33.85×` | **`79.68×`** |
+| **`4G` Pull-Out Bending Safety Factor** | `62.48×` | `33.14×` | `33.82×` | **`79.26×`** |
 | **Min Snap-Fit Elastic Yield FoS** | `1.15×` | `1.53×` | `1.53×` | **`1.63×`** |
-| **Snap Fracture Ductility Margin** | `4.1–9.4×` | `5.6–12.7×` | `5.6–12.7×` | **`20.2–46.0×`** |
-| **`1× 18650` Hover Time (to `3.15 V`)** | `30.83 min` | **`36.18 min`** | **`37.37 min`** | `28.28 min` |
-| **Mixed `70%` Hover / `30%` Cruise** | `34.33 min` | **`40.06 min`** | **`41.32 min`** | `31.59 min` |
-| **Peak `1S` Thrust-to-Weight (`TWR`)** | `2.16 : 1` | **`2.39 : 1`** | **`2.44 : 1`** | `2.06 : 1` |
+| **Snap Fracture Ductility Margin** | `4.1–15.3×` | `5.6–20.7×` | `5.6–20.7×` | **`20.2–75.2×`** |
+| **`1× 18650` Hover Time (to `3.15 V`)** | `30.47 min` | **`36.12 min`** | **`37.30 min`** | `28.03 min` |
+| **Mixed `70%` Hover / `30%` Cruise** | `33.95 min` | **`39.98 min`** | **`41.23 min`** | `31.33 min` |
+| **Peak `1S` Thrust-to-Weight (`TWR`)** | `2.15 : 1` | **`2.39 : 1`** | **`2.43 : 1`** | `2.04 : 1` |
 | **`0.45 MPa` HDT (Hot-Car Safe?)** | **`103 °C` (Yes)** | `54 °C` (Flight OK, no hot car) | `54 °C` (Flight OK, no hot car) | `53 °C` (Flight OK, no hot car) |
 
 ### Which Filament Should You Pick?

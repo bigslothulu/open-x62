@@ -1,10 +1,10 @@
 """3-Material Engineering Verification & Flight Performance Test Suite on Unified Open-X62 Geometry.
 
-Evaluates the unified Open-X62 B-Rep (`open-x62-assembly.step`) across all supported filaments:
-  1. Polymaker Fiberon ASA-CF08 (`bambu-p1s/open-x62-asa-cf08-p1s.3mf`)
-  2. Inland Active-Foaming LW-PLA — Recommended Hybrid (`245C` Foamed Frame+Deck + `202C` Unfoamed Snaps, same spool!)
-  3. Inland Active-Foaming LW-PLA — 100% Foamed Single Plate (`245C` / `0.54` flow)
-  4. Inland PLA Pro / PLA+ (`bambu-p1s/open-x62-pla-pro-p1s.3mf`)
+Evaluates the unified Open-X62 B-Rep (`open-x62-assembly.step`) across all 3 filament slots inside `bambu-p1s/open-x62-p1s.3mf`:
+  1. Polymaker Fiberon ASA-CF08 (`bambu-p1s/open-x62-p1s.3mf` — Filament Slot 1)
+  2. Inland Active-Foaming LW-PLA — Recommended Hybrid (`245C` Foamed Frame+Deck + `202C` Unfoamed Snaps, Slot 2)
+  3. Inland Active-Foaming LW-PLA — 100% Foamed Single Plate (`bambu-p1s/open-x62-p1s.3mf` — Filament Slot 2)
+  4. Inland PLA Pro / PLA+ (`bambu-p1s/open-x62-p1s.3mf` — Filament Slot 3)
 
 Physics & Tests Executed (`STRICT_REAL_SOLVE = True` — Zero Synthetic Numbers):
   - Test 1: Exact OpenCASCADE B-Rep Surface-Shell + Gyroid-Infill Mass & AUW Audit (all 12 solids)
@@ -327,10 +327,11 @@ def run_all_tests() -> dict[str, Any]:
             "key": fspec.key,
             "label": fspec.label,
             "bambu_3mf": f"bambu-p1s/{fspec.bambu_3mf_filename}",
+            "bambu_filament_slot": fspec.bambu_filament_slot,
             "slicer_summary": (
-                f"{fspec.nozzle_temp_c}C / {fspec.bed_temp_textured_pei_c}C PEI | "
-                f"flow {fspec.flow_ratio:.2f} | {fspec.layer_height_mm:.2f}mm | "
-                f"{fspec.wall_loops} Arachne walls | {fspec.infill_pct}% Gyroid"
+                f"Slot {fspec.bambu_filament_slot} | {fspec.nozzle_temp_c}C / {fspec.bed_temp_textured_pei_c}C PEI | "
+                f"flow {fspec.flow_ratio:.2f} | {fspec.max_volumetric_speed_mm3_s:.1f}mm3/s | "
+                f"{fspec.layer_height_mm:.2f}mm | {fspec.wall_loops} Arachne walls | {fspec.infill_pct}% Gyroid"
             ),
             "mass_breakdown_g": {
                 "solid_100pct_kit_g": round(m_kit_solid, 2),

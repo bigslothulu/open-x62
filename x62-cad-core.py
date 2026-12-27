@@ -2645,6 +2645,7 @@ def generate_unified_x62_package(
         by_filament[fspec.key] = {
             "label": fspec.label,
             "bambu-3mf": f"bambu-p1s/{fspec.bambu_3mf_filename}",
+            "bambu-filament-slot": fspec.bambu_filament_slot,
             "solid_equiv_kit_mass_g": round(solid_kit, 2),
             "est_sliced_kit_mass_g": round(sliced_kit, 2),
             "est_sliced_frame_mass_g": round(ef_frame * rho_af, 2),

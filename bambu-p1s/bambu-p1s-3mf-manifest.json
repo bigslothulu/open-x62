@@ -1,8 +1,9 @@
 [
   {
-    "file": "open-x62-asa-cf08-p1s.3mf",
-    "size-kb": 2124.1,
-    "objects-count": 12,
+    "file": "open-x62-p1s.3mf",
+    "plate-object": "open-x62-full-plate-p1s",
+    "size-kb": 2244.1,
+    "objects-count": 1,
     "total-triangles": 179044,
     "plate-bbox-mm": [
       3.72,
@@ -10,108 +11,38 @@
       252.28,
       232.29
     ],
-    "filament-settings-id": [
-      "Polymaker Fiberon ASA-CF08 @Open-X62 P1S 0.4"
-    ],
-    "nozzle-temp-c": [
-      "275",
-      "275"
-    ],
-    "bed-temp-c": [
-      "100"
-    ],
-    "flow-ratio": [
-      "0.96",
-      "0.96"
-    ],
-    "layer-height-mm": "0.16",
-    "wall-loops": "3",
-    "infill": "7% gyroid"
-  },
-  {
-    "file": "open-x62-lw-pla-p1s.3mf",
-    "size-kb": 2125.6,
-    "objects-count": 12,
-    "total-triangles": 179044,
-    "plate-bbox-mm": [
-      3.72,
-      23.71,
-      252.28,
-      232.29
-    ],
-    "filament-settings-id": [
-      "Inland LW-PLA Active Foaming 245C (0.54 Flow) @Open-X62 P1S",
-      "Inland LW-PLA Unfoamed Snaps 202C (0.98 Flow) @Open-X62 P1S"
-    ],
-    "nozzle-temp-c": [
-      "245",
-      "202"
-    ],
-    "bed-temp-c": [
-      "60",
-      "55"
-    ],
-    "flow-ratio": [
-      "0.54",
-      "0.98"
-    ],
-    "layer-height-mm": "0.2",
-    "wall-loops": "3",
-    "infill": "8% gyroid"
-  },
-  {
-    "file": "open-x62-lw-pla-unfoamed-snaps-p1s.3mf",
-    "size-kb": 317.6,
-    "objects-count": 10,
-    "total-triangles": 26144,
-    "plate-bbox-mm": [
-      11.33,
-      55.06,
-      244.67,
-      200.94
-    ],
-    "filament-settings-id": [
-      "Inland LW-PLA Unfoamed Crisp Snaps 202C (0.98 Flow) @Open-X62 P1S"
-    ],
-    "nozzle-temp-c": [
-      "202",
-      "202"
-    ],
-    "bed-temp-c": [
-      "55"
-    ],
-    "flow-ratio": [
-      "0.98",
-      "0.98"
-    ],
-    "layer-height-mm": "0.16",
-    "wall-loops": "3",
-    "infill": "15% gyroid"
-  },
-  {
-    "file": "open-x62-pla-pro-p1s.3mf",
-    "size-kb": 2121.0,
-    "objects-count": 12,
-    "total-triangles": 179044,
-    "plate-bbox-mm": [
-      3.72,
-      23.71,
-      252.28,
-      232.29
-    ],
-    "filament-settings-id": [
-      "Inland PLA Pro (PLA+) @Open-X62 P1S 0.4"
-    ],
-    "nozzle-temp-c": [
-      "215",
-      "215"
-    ],
-    "bed-temp-c": [
-      "55"
-    ],
-    "flow-ratio": [
-      "0.98",
-      "0.98"
+    "default-active-filament-slot": 1,
+    "filament-slots": [
+      {
+        "slot": 1,
+        "name": "Polymaker Fiberon ASA-CF08 @Open-X62 P1S 0.4",
+        "type": "ASA-CF",
+        "color": "#24272C",
+        "nozzle-temp-c": "275",
+        "bed-temp-c": "100",
+        "flow-ratio": "0.96",
+        "max-volumetric-speed-mm3-s": "12"
+      },
+      {
+        "slot": 2,
+        "name": "Inland Active-Foaming LW-PLA @Open-X62 P1S 0.4",
+        "type": "PLA-Aero",
+        "color": "#E6E6DC",
+        "nozzle-temp-c": "245",
+        "bed-temp-c": "60",
+        "flow-ratio": "0.54",
+        "max-volumetric-speed-mm3-s": "3.8"
+      },
+      {
+        "slot": 3,
+        "name": "Inland PLA Pro (PLA+) @Open-X62 P1S 0.4",
+        "type": "PLA",
+        "color": "#1E5AA8",
+        "nozzle-temp-c": "215",
+        "bed-temp-c": "55",
+        "flow-ratio": "0.98",
+        "max-volumetric-speed-mm3-s": "18"
+      }
     ],
     "layer-height-mm": "0.16",
     "wall-loops": "3",

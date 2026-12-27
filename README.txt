@@ -8,10 +8,11 @@ Open-X62 is an open-source, parametric Build123d / OpenCASCADE 3D-printable
 unibody quadcopter frame that converts a folding Relidol X62 1S brushed geared
 camera drone into a lightweight, high-stiffness fixed-arm unibody airframe:
 
-  * Single Unified 3D Model Across All Filaments: One identical, caliper-exact,
-    watertight 12-part CAD geometry (`open-x62-assembly.step` & `stl/open-x62-*`)
-    is used for every material — filament differences are pre-configured via
-    ready-to-slice Bambu Lab P1S `.3mf` project files (`bambu-p1s/*.3mf`)!
+  * Single Unified 3D Model + Single 3-Filament `.3mf`: One identical,
+    caliper-exact, watertight 12-part CAD geometry (`open-x62-assembly.step` &
+    `stl/open-x62-*`) and ONE ready-to-slice Bambu Lab P1S project file
+    (`bambu-p1s/open-x62-p1s.3mf`) containing the complete full plate plus all
+    3 calibrated filament profiles in Slots 1, 2, and 3!
   * Zero Firmware Changes: Preserves stock H-trapezoid rotor shaft coordinates
     — Front (+70.5, +/-92.5) mm, Rear (-70.5, +/-84.0) mm, 225.91 mm diagonal
     wheelbase — so factory flight-controller PID/mixer gains fly untouched.
@@ -28,57 +29,52 @@ camera drone into a lightweight, high-stiffness fixed-arm unibody airframe:
     unprotected Li-ion cell, e.g., Molicel P30B or P28A).
 
 
-2. READY-TO-SLICE BAMBU LAB P1S (.3MF) PROJECTS (EMBEDDED PRINT SETTINGS)
+2. ALL-IN-ONE BAMBU LAB P1S (.3MF) PROJECT (`bambu-p1s/open-x62-p1s.3mf`)
 -------------------------------------------------------------------------
-Each `.3mf` in `bambu-p1s/` contains the 12 parts as separate selectable objects
-centered on a Bambu Lab P1S (0.4 mm nozzle, Textured PEI Plate) with filament
-temperatures, flow ratio, volumetric speed cap, cooling fan curve, retraction,
-Arachne walls, Gyroid infill, brim, and support-free settings pre-embedded:
+`bambu-p1s/open-x62-p1s.3mf` embeds the complete `open-x62-full-plate-p1s.stl`
+full plate centered flat on Z = 0 at (128, 128) on a Bambu Lab P1S (0.4 mm
+Hardened Steel nozzle, Textured PEI Plate, 0.16 mm layers, 3 Arachne walls,
+5 top/5 bottom shells, 8% Gyroid infill, Avoid Crossing Walls ON, 3 mm auto
+brim, Prime Tower OFF, Supports OFF) with all 3 filament profiles pre-loaded
+into the Bambu Studio Filament Rack — press `1`, `2`, or `3` on the object:
 
-  A) bambu-p1s/open-x62-asa-cf08-p1s.3mf — Polymaker Fiberon ASA-CF08
+  Slot 1 (Default) — Polymaker Fiberon ASA-CF08 @Open-X62 P1S 0.4
      * Nozzle / Bed: 275 C nozzle | 100 C Textured PEI (preheat P1S 15-20 min)
-     * Flow / Speed: 0.96 flow | 12 mm^3/s max | 60 mm/s outer / 120 mm/s inner
-     * Shells / Infill: 0.16 mm layers | 3 Arachne walls | 4 top/4 bot | 7% Gyroid
-     * Cooling / Brim: 0% fan first 4 layers, 10-15% fan (35% bridge), 0% aux
-       fan, 5 mm outer-only brim, 0.4 mm Hardened Steel nozzle, Supports OFF.
+     * Flow / Speed: 0.96 flow | 12 mm^3/s max | 65 mm/s outer / 135 mm/s inner
+     * Cooling / Retract: 0% fan first 4 layers, 10-15% fan (35% bridge), 0%
+       aux fan, 0.8 mm retraction @ 30 mm/s, 0.4 mm Z-hop.
 
-  B) bambu-p1s/open-x62-lw-pla-p1s.3mf — Inland Active-Foaming LW-PLA
+  Slot 2 — Inland Active-Foaming LW-PLA @Open-X62 P1S 0.4
      * Nozzle / Bed: 245 C foaming nozzle (235 C layer 1) | 60 C Textured PEI
-     * Flow / Speed: 0.54 flow (~1.85x active foam expansion) | 4.5 mm^3/s cap |
-       constant 50-60 mm/s linear speeds for uniform micro-cell foaming
-     * Shells / Infill: 0.20 mm layers | 3 Arachne walls | 4 top/4 bot | 8% Gyroid
-     * Anti-Stringing / Cooling: Avoid Crossing Walls ON, 0.0 mm Z-hop, 0.6 mm
-       retraction, nearest seam, 20-30% part fan, 0% aux fan, Supports OFF.
-     * Crisp Unfoamed Snap Option (SAME Spool!): Slot 2 is pre-loaded with a
-       202 C / 0.98 flow unfoamed preset (below LW-PLA's ~215 C foaming onset),
-       and `bambu-p1s/open-x62-lw-pla-unfoamed-snaps-p1s.3mf` provides a 1-click
-       10-clip hardware plate so all .002" snap barbs print rigid and crisp.
+     * Flow / Speed: 0.54 flow (~1.85x active foam expansion) | 3.8 mm^3/s cap
+       (automatically locks 0.16 mm extrusion to ~55 mm/s constant foaming!)
+     * Anti-Stringing / Cooling: 0.0 mm Z-hop, 0.6 mm retraction @ 35 mm/s,
+       20-30% part fan (45% bridge), 0% aux fan, Avoid Crossing Walls ON.
 
-  C) bambu-p1s/open-x62-pla-pro-p1s.3mf — Inland PLA Pro (PLA+)
+  Slot 3 — Inland PLA Pro (PLA+) @Open-X62 P1S 0.4
      * Nozzle / Bed: 215 C nozzle (220 C layer 1) | 55 C Textured PEI (vent door)
-     * Flow / Speed: 0.98 flow | 18 mm^3/s max | 80 mm/s outer / 160 mm/s inner
-     * Shells / Infill: 0.16 mm layers | 3 Arachne walls | 4 top/4 bot | 8% Gyroid
-     * Cooling / Brim: 100% part fan + 70% aux fan after layer 1, no brim,
-       Supports OFF.
+     * Flow / Speed: 0.98 flow | 18 mm^3/s max | 65 mm/s outer / 135 mm/s inner
+     * Cooling / Retract: 100% part fan + 70% aux fan after layer 1, 0.8 mm
+       retraction @ 35 mm/s, 0.4 mm Z-hop.
 
 
 3. 3-FILAMENT STRUCTURAL, SNAP-FIT & 1S 18650 FLIGHT TEST SUMMARY
 -----------------------------------------------------------------
-(Unified 63.089 cm^3 B-Rep + 86.5 g fixed donor drivetrain/avionics/P30B 18650)
+(Unified 63.003 cm^3 B-Rep + 86.5 g fixed donor drivetrain/avionics/P30B 18650)
 
-  Metric                    Fiberon ASA-CF08   LW-PLA (Hybrid)   LW-PLA (100%)   Inland PLA Pro
-  ------------------------  ----------------   ---------------   -------------   --------------
-  Sliced 12-Part Kit Mass        39.16 g           27.39 g          25.11 g          45.81 g
-  All-Up Weight (w/ 18650)      125.66 g          113.89 g         111.61 g         132.31 g
-  Arm Tip Stiffness (k)       19.82 N/mm         5.38 N/mm        5.38 N/mm       17.29 N/mm
-  1st Arm Bending Freq          278.9 Hz          147.2 Hz         147.2 Hz         259.0 Hz
-  4G Pull-Out Stress FoS         62.93 x           33.17 x          33.85 x          79.68 x
-  Min Snap Elastic FoS            1.15 x            1.53 x           1.53 x           1.63 x
-  Snap Fracture Margin         4.1-9.4 x        5.6-12.7 x       5.6-12.7 x      20.2-46.0 x
-  1x 18650 Hover Time          30.83 min         36.18 min        37.37 min        28.28 min
-  Mixed 70/30 Flight Time      34.33 min         40.06 min        41.32 min        31.59 min
-  Peak 1S Thrust-to-Weight       2.16 : 1          2.39 : 1         2.44 : 1         2.06 : 1
-  0.45 MPa HDT (Hot Car)     103 C (SAFE)       54 C (No)        54 C (No)        53 C (No)
+  Metric                    Slot 1 ASA-CF08    Slot 2 LW (Hyb)   Slot 2 LW (100%)   Slot 3 PLA Pro
+  ------------------------  ----------------   ---------------   ----------------   --------------
+  Sliced 12-Part Kit Mass        40.06 g           27.51 g           25.22 g            46.52 g
+  All-Up Weight (w/ 18650)      126.56 g          114.01 g          111.72 g           133.02 g
+  Arm Tip Stiffness (k)       19.82 N/mm         5.38 N/mm         5.38 N/mm         17.29 N/mm
+  1st Arm Bending Freq          278.9 Hz          147.2 Hz          147.2 Hz           259.0 Hz
+  4G Pull-Out Stress FoS         62.48 x           33.14 x           33.82 x            79.26 x
+  Min Snap Elastic FoS            1.15 x            1.53 x            1.53 x             1.63 x
+  Snap Fracture Margin        4.1-15.3 x        5.6-20.7 x        5.6-20.7 x        20.2-75.2 x
+  1x 18650 Hover Time          30.47 min         36.12 min         37.30 min          28.03 min
+  Mixed 70/30 Flight Time      33.95 min         39.98 min         41.23 min          31.33 min
+  Peak 1S Thrust-to-Weight       2.15 : 1          2.39 : 1          2.43 : 1           2.04 : 1
+  0.45 MPa HDT (Hot Car)     103 C (SAFE)       54 C (No)         54 C (No)          53 C (No)
 
 
 4. CALIPER-VERIFIED DONOR HARDWARE COMPATIBILITY
@@ -111,11 +107,8 @@ Arachne walls, Gyroid infill, brim, and support-free settings pre-embedded:
   README.txt ................................ Plain-text project & build manual
   README.md ................................. Markdown documentation & visuals
   bambu-p1s/
-    open-x62-asa-cf08-p1s.3mf ............... Embedded ASA-CF08 P1S project
-    open-x62-lw-pla-p1s.3mf ................. Embedded Foaming LW-PLA project
-    open-x62-lw-pla-unfoamed-snaps-p1s.3mf .. Companion 202C unfoamed clips 3MF
-    open-x62-pla-pro-p1s.3mf ................ Embedded Inland PLA Pro project
-    bambu-p1s-3mf-manifest.json ............. Summary of embedded 3MF profiles
+    open-x62-p1s.3mf ........................ All-in-one full-plate 3-filament P1S project
+    bambu-p1s-3mf-manifest.json ............. Summary of embedded 3MF slots & plate
     bambu-p1s-template-settings.json ........ Base 581-key Bambu P1S schema
   stl/ (Unified Watertight Binary STLs — 0 Open Edges, All Filaments):
     open-x62-full-plate-p1s.stl ............. Complete 12-part single-plate STL

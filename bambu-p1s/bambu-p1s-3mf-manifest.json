@@ -2,13 +2,13 @@
   {
     "file": "open-x62-p1s.3mf",
     "plate-object": "open-x62-full-plate-p1s",
-    "size-kb": 2244.1,
+    "size-kb": 2210.4,
     "objects-count": 1,
-    "total-triangles": 179044,
+    "total-triangles": 176236,
     "plate-bbox-mm": [
-      3.72,
+      4.45,
       23.71,
-      252.28,
+      251.55,
       232.29
     ],
     "default-active-filament-slot": 1,

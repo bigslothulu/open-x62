@@ -190,6 +190,7 @@ def _evaluate_snap_mechanisms(fspec: FilamentMaterialSpec) -> list[dict[str, Any
     # (name, is_airframe_part, L_free_mm, t_beam_mm, width_b_mm, barb_deflection_mm, ramp_deg)
     snaps = [
         ("Camera PCB Twin Double-Anchored XY Leaf-Spring Snaps (2x)", True, 10.50, 0.88, 6.20, 0.38, 30.0),
+        ("Upper FC PCB Continuous-Fiber XY Cantilever Flexures (4x)", True, 10.50, 0.88, 7.20, 0.94, 32.0),
         ("Downward Belly-Cam Integrated XY Snaps (2x)", True, 8.40, 1.25, 6.10, 0.28, 45.0),
         ("18650 Dorsal Deck Rear XY Spring Latches (2x)", True, 14.80, 1.22, 2.65, 1.21, 35.0),
         ("Center-Snap Landing Foot Twin Prongs (4x2)", False, 8.30, 1.25, 3.40, 0.50, 45.0),

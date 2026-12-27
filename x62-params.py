@@ -173,7 +173,7 @@ class DonorHardwareConfig:
     cam_port_pin_reach_mm: float = 6.452      # .254" stick-out from .972" body
     cam_port_wide_saddle_dia_mm: float = 9.80 # +0.275 mm crisp cradle bore for .375" collar
     cam_port_pin_saddle_dia_mm: float = 6.35  # +0.254 mm crisp cradle bore for .240" pin
-    cam_port_ear_thickness_mm: float = 7.60   # Y = +12.80 .. +20.40 mm (steps at Y=+17.05, closed cap Y=+19.05..20.40)
+    cam_port_ear_thickness_mm: float = 7.35   # Y = +12.80 .. +20.15 mm at upper pin boss (tapered 2.95 mm lower foot & domed cap!)
     # Starboard (-Y, Right) white servo horn (.212" hub sticking out .130", .130"x.040" tang, .410" over dia):
     cam_stbd_hub_nom_dia_mm: float = 5.385    # .212" white round hub diameter
     cam_stbd_hub_stickout_mm: float = 3.302   # .130" lateral stick-out from gimbal body
@@ -183,13 +183,13 @@ class DonorHardwareConfig:
     cam_stbd_hub_recess_dia_mm: float = 5.66  # +0.275 mm crisp cradle bore for .212" white hub
     cam_stbd_rect_slot_len_x_mm: float = 3.56 # +0.26 mm zero-slop fore-aft pitch lock for .130" (3.30 mm) tang!
     cam_stbd_rect_slot_wid_y_mm: float = 1.70 # Y = -14.40 .. -16.10 mm (captures .040" tang cleanly at outer tip!)
-    cam_stbd_rect_slot_center_y_mm: float = -15.25 # Leaves 1.55 mm solid inner wall (-12.80..-14.40)!
+    cam_stbd_rect_slot_center_y_mm: float = -15.25 # Leaves 1.60 mm solid inner wall (-12.80..-14.40)!
     cam_stbd_rect_slot_top_z_mm: float = 12.35     # Below .212" round hub (Z_pivot - 2.65 mm)
     cam_stbd_rect_slot_floor_z_mm: float = 6.20    # 6.15 mm deep (clears Z = 15.0 - 7.72 = 7.28 mm tang tip!)
-    cam_stbd_ear_thickness_mm: float = 6.40        # Y = -12.80 .. -19.20 mm (closed outer thrust wall -16.25..-19.20)
-    cam_ear_thickness_mm: float = 6.40
-    taper_gimbal_fork_struts: bool = True     # Option #4 preview: taper rear fork struts (X=33.5..46.8) to 3.40 mm, keeping full pedestals!
-    gimbal_strut_taper_t_mm: float = 3.40     # Tapered rear strut thickness (inner face locked at |Y|=12.80 mm!)
+    cam_stbd_ear_thickness_mm: float = 4.65        # Narrowed Y = -12.80 .. -17.45 mm (1.35 mm sleek wall outside hub/tang!)
+    cam_ear_thickness_mm: float = 4.65
+    taper_gimbal_fork_struts: bool = True     # Sleek narrowed rear fork struts flaring smoothly into rounded pedestals!
+    gimbal_strut_taper_t_mm: float = 2.95     # Narrowed 2.95 mm rear strut thickness (inner face locked at |Y|=12.80 mm!)
     cam_keeper_screw_dx_mm: float = 6.70
     cam_body_test_w_mm: float = 24.9
     cam_body_test_h_mm: float = 25.0

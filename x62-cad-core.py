@@ -718,10 +718,12 @@ def build_unibody_frame(
             arm_templates[key] = _build_single_arm_and_pod(hw, prof, arm.span_mm)
 
     ear_x_start = 26.0
-    ear_ped_lo = hw.cam_nose_x_mm - 8.20                        # 46.80 mm rear pedestal face
-    ear_ped_hi = hw.cam_nose_x_mm + 8.20                        # 63.20 mm front pedestal face
+    ped_body_half = 7.70                                        # Narrowed 15.40 mm flush fore-aft span (down from 20.20 mm!)
+    ped_neck_half = 6.35                                        # Upper recessed snap neck (Z = 12.15..15.00) so snap legs sit FLUSH!
+    ear_ped_lo = hw.cam_nose_x_mm - ped_body_half               # 47.30 mm rear pedestal face
+    ear_ped_hi = hw.cam_nose_x_mm + ped_body_half               # 62.70 mm front pedestal face
     ear_split_z = hw.cam_pivot_z_mm                             # 15.00 mm flat split-plane for snap keeper clips!
-    ear_shelf_z = 11.80                                         # Rear transition shelf behind X=46.80 pedestal
+    ear_shelf_z = 11.40                                         # Smooth rear strut height behind pedestal
 
     # 1a. Deepened H-fuselage central hull (Z = 0..h_deck) with 45-deg lower bevel & smooth R=0.85 mm outer top rim fillet!
     b_lo = prof.lower_bevel_mm
@@ -746,68 +748,100 @@ def build_unibody_frame(
         add_t, _ = arm_templates[int(round(arm.span_mm * 100))]
         hull_solid = hull_solid + _place_arm_shape(add_t, arm)
 
-    # 1c. Caliper-Exact Port (+Y, 7.60 mm stepped) & Starboard (-Y, 6.40 mm white-tang) Gimbal Fork Side-Arms!
-    #     Built outside any parent BuildPart from 2D-filleted XY plan profiles (R=1.40 mm vertical pedestal/gusset corners!) + 45-deg chin!
+    # 1c. Sleek Narrowed & Smoothed Port (+Y, 7.35 mm upper stepped) & Starboard (-Y, 4.65 mm white-tang) Gimbal Fork Mounts!
+    #     - Large sweeping XY outer corner radii (R=2.60..2.90 mm) eliminating boxy outer slabs
+    #     - Slim 2.95 mm lower foot (|Y|=12.80..15.75 mm, flush with strut!) flaring upward at exact 45-deg only under upper bores
+    #     - Recessed upper snap neck (+/-6.35 mm, Z=12.15..15.00) so domed snap-keeper legs sit 100% FLUSH at +/-7.70 mm!
+    t_strut = hw.gimbal_strut_taper_t_mm  # 2.95 mm
+    y_strut_out = ear_y_in + t_strut      # 15.75 mm
     for s_y, yc_ear, t_ear in ((+1.0, port_ear_yc, port_ear_t), (-1.0, stbd_ear_yc, stbd_ear_t)):
+        is_port_ear = s_y > 0
+        y_full_out = ear_y_in + t_ear     # +20.15 (Port) / -17.45 (Stbd)
+        dy_ped = y_full_out - y_strut_out # 4.40 (Port) / 1.70 (Stbd)
+        r_xy_ped = 2.85 if is_port_ear else 2.35
         with BuildPart() as ear_bp:
-            if hw.taper_gimbal_fork_struts:
-                t_strut = hw.gimbal_strut_taper_t_mm  # 3.40 mm
-                y_strut_out = ear_y_in + t_strut      # 16.20 mm
-                y_full_out = ear_y_in + t_ear         # 20.40 (Port) / 19.20 (Stbd)
-                dy_ped = y_full_out - y_strut_out     # 4.20 (Port) / 3.00 (Stbd)
-                with BuildSketch(Plane.XY.offset(0.0)) as ear_plan:
-                    Polygon(
-                        (ear_x_start, s_y * ear_y_in),
-                        (ear_ped_hi, s_y * ear_y_in),
-                        (ear_ped_hi, s_y * y_full_out),
-                        (ear_ped_lo, s_y * y_full_out),
-                        (ear_ped_lo - dy_ped, s_y * y_strut_out),
-                        (ear_x_start, s_y * y_strut_out),
-                        align=None,
-                    )
-                    fillet(
-                        [v for v in ear_plan.vertices() if abs(v.Y) > ear_y_in + 1.0 and v.X > ear_x_start + 1.0],
-                        radius=1.40,
-                    )
-                extrude(amount=h_deck)
-            else:
-                y_full_out = ear_y_in + t_ear
-                with BuildSketch(Plane.XY.offset(0.0)) as ear_plan:
-                    Polygon(
-                        (ear_x_start, s_y * ear_y_in),
-                        (ear_ped_hi, s_y * ear_y_in),
-                        (ear_ped_hi, s_y * y_full_out),
-                        (ear_x_start, s_y * y_full_out),
-                        align=None,
-                    )
-                    fillet(
-                        [v for v in ear_plan.vertices() if abs(v.Y) > ear_y_in + 1.0 and v.X > ear_x_start + 1.0],
-                        radius=1.40,
-                    )
-                extrude(amount=h_deck)
+            with BuildSketch(Plane.XY.offset(0.0)) as ear_plan:
+                Polygon(
+                    (ear_x_start, s_y * ear_y_in),
+                    (ear_ped_hi, s_y * ear_y_in),
+                    (ear_ped_hi, s_y * y_full_out),
+                    (ear_ped_lo, s_y * y_full_out),
+                    (ear_ped_lo - dy_ped - 1.20, s_y * y_strut_out),
+                    (ear_x_start, s_y * y_strut_out),
+                    align=None,
+                )
+                fillet(
+                    [v for v in ear_plan.vertices() if abs(v.Y) > ear_y_in + 1.0 and v.X > ear_x_start + 1.0],
+                    radius=r_xy_ped,
+                )
+            extrude(amount=h_deck)
+
         with BuildPart() as ear_trim:
+            # Side profile: smooth ramp from hull -> strut -> recessed +/-6.35 mm upper snap neck + rounded front chin!
+            x_neck_lo = hw.cam_nose_x_mm - ped_neck_half  # 48.65 mm
+            x_neck_hi = hw.cam_nose_x_mm + ped_neck_half  # 61.35 mm
+            z_neck_sh = ear_split_z - 2.85                # 12.15 mm flush shoulder receiving snap-cap leg tips!
             with BuildSketch(Plane.XZ.offset(-yc_ear)):
                 Polygon(
                     (ear_x_start, h_deck),
-                    (hw.hull_x_max_mm, ear_shelf_z),
-                    (ear_ped_lo, ear_shelf_z),
-                    (ear_ped_lo, ear_split_z),
-                    (ear_ped_hi + 1.0, ear_split_z),
-                    (ear_ped_hi + 1.0, h_deck + 2.0),
+                    (hw.hull_x_max_mm + 1.2, ear_shelf_z),
+                    (ear_ped_lo - 0.6, ear_shelf_z),
+                    (ear_ped_lo + 0.55, z_neck_sh),
+                    (x_neck_lo, z_neck_sh),
+                    (x_neck_lo, ear_split_z),
+                    (ear_ped_hi + 1.5, ear_split_z),
+                    (ear_ped_hi + 1.5, h_deck + 2.0),
                     (ear_x_start - 1.0, h_deck + 2.0),
                     (ear_x_start - 1.0, h_deck),
                     align=None,
                 )
+                # Front recessed snap-neck step (X = 61.35..63.50, Z = 12.15..15.10)
                 Polygon(
-                    (ear_ped_hi - 2.5, -0.5),
-                    (ear_ped_hi + 1.0, -0.5),
-                    (ear_ped_hi + 1.0, 2.5),
-                    (ear_ped_hi, 2.5),
-                    (ear_ped_hi - 2.5, 0.0),
+                    (x_neck_hi, z_neck_sh),
+                    (ear_ped_hi + 1.5, z_neck_sh),
+                    (ear_ped_hi + 1.5, ear_split_z + 0.5),
+                    (x_neck_hi, ear_split_z + 0.5),
                     align=None,
                 )
-            extrude(amount=t_ear * 0.5 + 1.0, both=True)
+                # Smooth multi-segment rounded front chin (Z = 0..4.20 mm at X = 58.5..62.7 mm)
+                Polygon(
+                    (ear_ped_hi - 4.20, -0.5),
+                    (ear_ped_hi + 1.5, -0.5),
+                    (ear_ped_hi + 1.5, 4.20),
+                    (ear_ped_hi, 4.20),
+                    (ear_ped_hi - 0.45, 2.35),
+                    (ear_ped_hi - 1.55, 0.95),
+                    (ear_ped_hi - 3.20, 0.15),
+                    (ear_ped_hi - 4.20, 0.0),
+                    align=None,
+                )
+            extrude(amount=t_ear * 0.5 + 1.5, both=True)
+
+            # Support-free 45-deg lower-outer lateral undercut trimming bulky outer pedestal base flush to the 2.95 mm strut!
+            # Port (+Y): Z=0..5.20 at Y=+15.75, flaring 45-deg to Y=+20.15 by Z=9.60 (clears Z>=10.10 .375" & Z>=11.82 .240" bores!)
+            # Stbd (-Y): Z=0..3.45 at Y=-15.75, flaring 45-deg to Y=-17.45 by Z=5.15 (clears Z>=6.20 vertical tang slot by >1.0 mm!)
+            z_flare_start = 5.20 if is_port_ear else 3.45
+            z_flare_end = z_flare_start + dy_ped
+            with BuildSketch(Plane.YZ.offset(ear_x_start)):
+                Polygon(
+                    (s_y * y_strut_out, -0.5),
+                    (s_y * (y_full_out + 1.5), -0.5),
+                    (s_y * (y_full_out + 1.5), z_flare_end),
+                    (s_y * y_full_out, z_flare_end),
+                    (s_y * y_strut_out, z_flare_start),
+                    align=None,
+                )
+            extrude(amount=(ear_ped_hi + 2.0) - ear_x_start)
+
         ear_part = ear_bp.part - ear_trim.part
+        # Smooth outer longitudinal shoulder & transition edges on each gimbal fork ear before fusing to hull
+        ear_outer_edges = [
+            e for e in ear_part.edges()
+            if abs(e.center().Y) > ear_y_in + 0.65
+            and 34.5 < e.center().X < ear_ped_hi - 0.35
+            and 1.2 < e.center().Z < z_neck_sh - 0.35
+        ]
+        ear_part = _safe_fillet(ear_part, ear_outer_edges, radius=0.75)
         hull_solid = hull_solid + ear_part
 
     # --- 2. SUBTRACTIVE DEEP WIDENED DUAL-PCB BAY (1.80 mm WALLS + 45-DEG RIM), GIMBAL SOCKETS & TAPERED STRUTS ---
@@ -867,7 +901,8 @@ def build_unibody_frame(
                 Rectangle(hw.cam_port_wide_saddle_dia_mm, 7.0)
         extrude(amount=0.5 * (y_port_step - (ear_y_in - 0.2)), both=True)
 
-        #     2) Outer .240" (6.10 mm -> 6.35 mm bore) pin cradle from Y = +17.00 to +19.05 mm (.254" from body!)
+        #     2) Outer .240" (6.10 mm -> 6.35 mm bore) pin cradle from Y = +17.00 to +18.95 mm (.254" from body, 1.20 mm end wall!)
+        y_port_pin_end = hw.cam_body_nom_w_mm * 0.5 + hw.cam_port_pin_reach_mm + 0.15  # +18.95 mm (closed wall +18.95..+20.15!)
         with BuildSketch(Plane.XZ.offset(-0.5 * (y_port_step - 0.1 + y_port_pin_end))):
             with Locations((hw.cam_nose_x_mm, hw.cam_pivot_z_mm)):
                 Circle(hw.cam_port_pin_saddle_dia_mm * 0.5)
@@ -876,8 +911,8 @@ def build_unibody_frame(
         extrude(amount=0.5 * (y_port_pin_end - (y_port_step - 0.1)), both=True)
 
         # 2e. STARBOARD (-Y, Right) WHITE-TAB EAR:
-        #     1) Upper .212" (5.38 mm -> 5.66 mm bore) round hub cradle from Y = -12.70 to -16.25 mm (closed wall -16.25..-19.20!)
-        hub_cut_y_lo = -16.25
+        #     1) Upper .212" (5.38 mm -> 5.66 mm bore) round hub cradle from Y = -12.70 to -16.15 mm (closed wall -16.15..-17.45!)
+        hub_cut_y_lo = -16.15
         hub_cut_y_hi = -(ear_y_in - 0.2)  # -12.60
         with BuildSketch(Plane.XZ.offset(-0.5 * (hub_cut_y_lo + hub_cut_y_hi))):
             with Locations((hw.cam_nose_x_mm, hw.cam_pivot_z_mm)):
@@ -900,42 +935,44 @@ def build_unibody_frame(
                 RectangleRounded(hw.cam_stbd_rect_slot_len_x_mm + 0.7, hw.cam_stbd_rect_slot_wid_y_mm + 0.5, radius=0.35)
         loft()
 
-        # 2f. Deepened (0.85 mm deep) Front & Rear 45-deg V-grooves on BOTH Gimbal Pedestals for Tight Snap Keepers!
-        z_gv_c = ear_split_z - 1.50  # 13.50 mm
+        # 2f. Front & Rear 45-deg Snap V-Grooves on Recessed (+/-6.35 mm) Upper Gimbal Pedestal Necks (Flush Keeper Fit!)
+        x_neck_lo = hw.cam_nose_x_mm - ped_neck_half  # 48.65 mm
+        x_neck_hi = hw.cam_nose_x_mm + ped_neck_half  # 61.35 mm
+        z_gv_c = ear_split_z - 1.45                    # 13.55 mm (leaves >=1.05 mm solid wall to r=4.90 Port bore!)
         for yc_ear, t_ear in ((port_ear_yc, port_ear_t), (stbd_ear_yc, stbd_ear_t)):
             with BuildSketch(Plane.XZ.offset(-yc_ear)):
                 Polygon(
-                    (ear_ped_hi + 0.8, z_gv_c - 1.00),
-                    (ear_ped_hi, z_gv_c - 1.00),
-                    (ear_ped_hi - 0.85, z_gv_c - 0.15),
-                    (ear_ped_hi - 0.85, z_gv_c + 0.15),
-                    (ear_ped_hi, z_gv_c + 1.00),
-                    (ear_ped_hi + 0.8, z_gv_c + 1.00),
+                    (x_neck_hi + 0.6, z_gv_c - 0.80),
+                    (x_neck_hi, z_gv_c - 0.80),
+                    (x_neck_hi - 0.65, z_gv_c - 0.15),
+                    (x_neck_hi - 0.65, z_gv_c + 0.15),
+                    (x_neck_hi, z_gv_c + 0.80),
+                    (x_neck_hi + 0.6, z_gv_c + 0.80),
                     align=None,
                 )
                 Polygon(
-                    (ear_ped_lo - 0.8, z_gv_c - 1.00),
-                    (ear_ped_lo, z_gv_c - 1.00),
-                    (ear_ped_lo + 0.85, z_gv_c - 0.15),
-                    (ear_ped_lo + 0.85, z_gv_c + 0.15),
-                    (ear_ped_lo, z_gv_c + 1.00),
-                    (ear_ped_lo - 0.8, z_gv_c + 1.00),
+                    (x_neck_lo - 0.6, z_gv_c - 0.80),
+                    (x_neck_lo, z_gv_c - 0.80),
+                    (x_neck_lo + 0.65, z_gv_c - 0.15),
+                    (x_neck_lo + 0.65, z_gv_c + 0.15),
+                    (x_neck_lo, z_gv_c + 0.80),
+                    (x_neck_lo - 0.6, z_gv_c + 0.80),
                     align=None,
                 )
-            extrude(amount=t_ear * 0.5 + 0.6, both=True)
+            extrude(amount=t_ear * 0.5 + 0.8, both=True)
 
         # 2f-truss. Smoothly filleted self-supporting 45-deg Gothic-arch truss windows through front gimbal fork side-arms
         with BuildSketch(Plane.XZ) as truss_sk1:
             Polygon(
-                (35.4, 2.0), (44.8, 2.0), (44.8, 4.9), (40.8, 8.9), (39.4, 8.9), (35.4, 4.9), align=None
+                (35.4, 2.0), (44.4, 2.0), (44.4, 4.9), (40.6, 8.7), (39.4, 8.7), (35.4, 4.9), align=None
             )
             fillet(truss_sk1.vertices(), radius=0.60)
         extrude(amount=23.0, both=True)
         with BuildSketch(Plane.XZ) as truss_sk2:
             Polygon(
-                (48.8, 1.9), (61.2, 1.9), (58.6, 4.50), (51.4, 4.50), align=None
+                (49.8, 1.9), (59.4, 1.9), (57.2, 4.10), (52.0, 4.10), align=None
             )
-            fillet(truss_sk2.vertices(), radius=0.80)
+            fillet(truss_sk2.vertices(), radius=0.70)
         extrude(amount=23.0, both=True)
 
         # 2g. SYMMETRIC (`Y=0, both=True`) upper FC bay side ventilation slots (disabled in Rev 12+ per user request)
@@ -1100,38 +1137,30 @@ def build_unibody_frame(
                 extrude(amount=1.10)
 
         # 3d. UPPER FLIGHT CONTROLLER BOARD (.990" x 1.940" x .036") — ROTATED 180 DEG (+X = JST, -X = ANT/LED)!
-        #     COMPACT FREESTANDING PEG TOWERS & SNAP POSTS leaving wide-open ~5-6 mm side wiring alleys (|Y|=14.0..18.95)
-        #     and 100% unobstructed rear arm wire exits! Zero overhanging ledges over the rear u.FL zone!
+        #     COMPACT FREESTANDING PEG TOWERS + 4x CONTINUOUS-FIBER XY CANTILEVER FLEXURES (SOFT GIVE + 0.89 mm OVERLAP)!
+        #     Eliminates the old rigid 0.97 mm vertical Z-stubs in favor of L=10.6 mm horizontal continuous-fiber XY flex
+        #     arms (t=0.88 mm, ~3.8 N/mm soft click, <1.0% XY fiber strain, >2x PCB overlap = 0.89 mm!) with 45-deg
+        #     self-supporting undersides that keep rear/side motor-wire alleys wide open and require zero belly floor slits!
         z_fs = hw.fc_pcb_shelf_z_mm   # 11.50 mm (5.33 mm above cam PCB & 5.40 mm above integrated belly cam bezel!)
-        z_ft = z_fs + hw.fc_pcb_thick_mm + 0.06  # 12.47 mm
+        z_ft = z_fs + hw.fc_pcb_thick_mm + 0.08  # 12.50 mm seated top-board hold-down plane
 
         # (i) Rear compact peg-pair towers (X = -23.40 .. -15.30 mm, |Y| = 7.75 .. 10.60 mm):
-        #     Completely clear of downward-cam snap arms (|Y| <= 7.20 mm) AND leaves 8.35 mm wide-open rear wire alley!
+        #     Completely decoupled from the outer XY flexures so the rear flexures bend freely!
         for s_y in (-1.0, 1.0):
             with Locations((-19.35, s_y * 9.175, floor)):
                 with BuildSketch(Plane.XY):
                     RectangleRounded(8.10, 2.85, radius=0.5)
                 extrude(amount=z_fs - floor)
-            # Upper 45-deg outboard ledge bridging rear tower to the rear FC edge snap clip (X = -21.45..-17.05, Z >= 7.80 mm -> wires pass freely under AND outside!)
-            with BuildSketch(Plane.YZ.offset(-21.45)):
-                Polygon(
-                    (s_y * 10.50, z_fs - 3.60),
-                    (s_y * 14.03, z_fs - 1.25),
-                    (s_y * 14.03, z_fs),
-                    (s_y * 10.50, z_fs),
-                    align=None,
-                )
-            extrude(amount=4.40)
 
-        # (ii) Front compact peg-pair towers (X = +3.55 .. +10.95 mm): slim leg at |Y|=11.75..13.95 mm (gives 1.32 mm clear
-        #      outward flex gap outside |Y|=10.43 camera-board leaf springs!) with 45-deg inward cantilever cap starting at
-        #      Z = z_fs - 3.65 = 7.85 mm (strictly above Z=7.45 leaf-spring tops!) supporting the 2 front FC peg pairs!
+        # (ii) Front compact peg-pair towers (X = +3.55 .. +10.95 mm): slim leg at |Y|=11.75..13.85 mm (1.32 mm clear
+        #      outward flex gap outside |Y|=10.43 camera-board leaf springs!) with 45-deg inward cantilever cap starting
+        #      at Z = 7.85 mm supporting the 2 front FC peg pairs (stops at |Y|<=12.45 mm at Z=11.50, decoupled from flex beam!)
         for s_y in (-1.0, 1.0):
             with BuildSketch(Plane.YZ.offset(3.55)):
                 Polygon(
                     (s_y * 11.75, floor),
-                    (s_y * 13.95, floor),
-                    (s_y * 13.95, z_fs),
+                    (s_y * 13.85, floor),
+                    (s_y * 13.85, z_fs),
                     (s_y * 8.10, z_fs),
                     (s_y * 8.10, z_fs - 1.30),
                     (s_y * 11.75, z_fs - 4.95),
@@ -1139,30 +1168,79 @@ def build_unibody_frame(
                 )
             extrude(amount=7.40)
 
-        # (iii) Front edge-snap posts (X = +17.00 .. +21.40 mm, |Y| = 11.75 .. 14.03 mm): clears Port front camera-board
-        #       XY cantilever flex arm & U-slot (Y <= 11.25 mm) with 1.35 mm outward flex room, leaving 4.92 mm wire gutter!
-        for s_y in (-1.0, 1.0):
-            with Locations((19.20, s_y * 12.89, floor)):
-                with BuildSketch(Plane.XY):
-                    RectangleRounded(4.40, 2.28, radius=0.45)
-                extrude(amount=z_fs - floor)
+        # (iii) 4x Continuous-Fiber Horizontal XY Cantilever Flexures for Top FC Board (2x Front + 2x Rear):
+        #       - Seated inner PCB guide face: |Y| = y_in_f = 12.625 mm (0.052 mm snug fit on .990" = 25.146 mm board)
+        #       - Flex beam: t_y = 0.88 mm (|Y| = 12.625 .. 13.505 mm, 2 continuous XY Arachne perimeter loops!), L = 10.60 mm
+        #       - 45-deg self-supporting underside rises from Z = floor (1.40) at anchor pier to Z = 10.80 mm near free tip!
+        #       - Barb at free tip (3.20 mm wide): 0.893 mm net PCB overlap (|Y| = 11.68 mm!) w/ 45-deg lower catch & 32-deg top ramp!
+        y_in_f = fc_y_half + 0.052   # 12.625 mm
+        t_flex_fc = 0.88             # Continuous-fiber XY flex beam thickness (~3.8 N/mm soft elastic give!)
+        y_out_f = y_in_f + t_flex_fc # 13.505 mm (stays 0.90 mm inside |Y|=14.40 wire-gutter check & has 5.45 mm outward travel!)
+        y_barb_fc = fc_y_half - 0.893  # 11.680 mm -> 0.893 mm positive overlap over the 12.573 mm PCB edge (>2x old 0.425 mm!)
+        z_barb_lo = z_ft + 0.945     # 13.445 mm (exact 45-deg self-supporting lower catch slope from (12.625, 12.50)!)
+        z_barb_hi = z_barb_lo + 0.16 # 13.605 mm
+        z_ramp_top = z_barb_hi + 1.65  # 15.255 mm (~32-deg easy push-down entry funnel, 6.75 mm clear below h_deck=22.0!)
 
-        # 4x Outward Stand-Up Edge Snap Clips for 180-Rotated FC Board (at bare PCB edges X=-19.25 & +19.20, clear of +M/-M pads & cam snaps!)
-        for x_fs_clip in (-19.25, 19.20):
-            for s_y in (-1.0, 1.0):
-                y_in_f = fc_y_half + 0.055  # 12.628 mm snug zero-slop fit!
-                with BuildSketch(Plane.YZ.offset(x_fs_clip - 2.20)):
-                    Polygon(
-                        (s_y * y_in_f, z_fs),
-                        (s_y * (y_in_f + 1.40), z_fs),
-                        (s_y * (y_in_f + 1.40), z_ft + 1.35),
-                        (s_y * y_in_f, z_ft + 1.35),
-                        (s_y * (y_in_f - 0.48), z_ft + 0.68),
-                        (s_y * (y_in_f - 0.48), z_ft + 0.52),
-                        (s_y * y_in_f, z_ft),
-                        align=None,
-                    )
-                extrude(amount=4.40)
+        for s_y in (-1.0, 1.0):
+            # A) FRONT XY FLEXURE: full-height root pier at X = +9.65..+10.95 mm on outer edge of front peg tower,
+            #    free L = 9.85 mm XY cantilever extending forward to X = +20.80 mm!
+            with Locations((10.30, s_y * 13.2375, z_fs - 0.20)):
+                with BuildSketch(Plane.XY):
+                    Rectangle(1.30, 1.225)
+                extrude(amount=(z_ramp_top - (z_fs - 0.20)))
+            with BuildSketch(Plane.XZ.offset(-s_y * 0.5 * (y_in_f + y_out_f))):
+                Polygon(
+                    (9.75, floor),
+                    (11.35, floor),
+                    (20.80, floor + 9.45),
+                    (20.80, z_ramp_top),
+                    (9.75, z_ramp_top),
+                    align=None,
+                )
+            extrude(amount=t_flex_fc * 0.5, both=True)
+            # Front tip inward snap barb on bare FR4 front corner (X = +17.60 .. +20.80 mm, inside X_max = +23.14 mm!)
+            with BuildSketch(Plane.YZ.offset(17.60)):
+                Polygon(
+                    (s_y * y_in_f, z_ft - 0.45),
+                    (s_y * (y_in_f + 0.45), z_ft - 0.45),
+                    (s_y * (y_in_f + 0.45), z_ramp_top),
+                    (s_y * (y_in_f + 0.10), z_ramp_top),
+                    (s_y * y_barb_fc, z_barb_hi),
+                    (s_y * y_barb_fc, z_barb_lo),
+                    (s_y * y_in_f, z_ft),
+                    align=None,
+                )
+            extrude(amount=3.20)
+
+            # B) REAR XY FLEXURE: dedicated slim anchor pier at X = -14.60 .. -12.40 mm (|Y| = 12.625 .. 13.88 mm, clear of
+            #    middle motor solder pads X>=-10 & cam-board rear corner X>=-10.7!), free tip extending aft to X = -24.20 mm!
+            with Locations((-13.50, s_y * 13.2525, floor)):
+                with BuildSketch(Plane.XY):
+                    RectangleRounded(2.20, 1.255, radius=0.25)
+                extrude(amount=z_ramp_top - floor)
+            with BuildSketch(Plane.XZ.offset(-s_y * 0.5 * (y_in_f + y_out_f))):
+                Polygon(
+                    (-13.60, floor),
+                    (-15.00, floor),
+                    (-24.20, floor + 9.20),
+                    (-24.20, z_ramp_top),
+                    (-13.60, z_ramp_top),
+                    align=None,
+                )
+            extrude(amount=t_flex_fc * 0.5, both=True)
+            # Rear tip inward snap barb on bare FR4 rear corner (X = -24.20 .. -21.00 mm, inside X_min = -26.14 mm!)
+            with BuildSketch(Plane.YZ.offset(-24.20)):
+                Polygon(
+                    (s_y * y_in_f, z_ft - 0.45),
+                    (s_y * (y_in_f + 0.45), z_ft - 0.45),
+                    (s_y * (y_in_f + 0.45), z_ramp_top),
+                    (s_y * (y_in_f + 0.10), z_ramp_top),
+                    (s_y * y_barb_fc, z_barb_hi),
+                    (s_y * y_barb_fc, z_barb_lo),
+                    (s_y * y_in_f, z_ft),
+                    align=None,
+                )
+            extrude(amount=3.20)
 
         # Compact 45-deg wall corbels strictly under the fused front battery-deck stop buttresses (X = +18.50..+28.00)
         # Supports buttress inner face (|Y| = 14.90 mm) from the 18.95 mm thin hull wall without supports & clear of PCBs!
@@ -1354,75 +1432,133 @@ def build_gimbal_keeper_cap(
     prof: MaterialVariantProfile,
     is_port: bool = True,
 ) -> Solid:
-    """Build one tightened (0.05 mm zero-slop!) snap-fit arched gimbal keeper clip.
+    """Build one sleek, narrowed, flush-fitting continuous-dome snap-fit gimbal keeper clip.
 
-    Port (+Y): Stepped .375" (9.80 mm) + .240" (6.35 mm) + solid outer end-wall (rotate -90 about X to print flat!).
-    Stbd (-Y): .212" (5.66 mm) hub cradle + solid outer thrust wall (rotate +90 about X to print flat!).
+    - Fore-aft span narrowed from 20.20 mm to 15.40 mm (+/-7.70 mm), sitting 100% FLUSH with the pedestal!
+    - Smooth continuous C1 cosine dome top contour (zero flat rectangular T-bar shelf or sharp step!).
+    - Support-free 45-deg domed/tapered outer lateral face (printed flat on Z=0 bed via +-90 deg X rotation!).
     """
+    del prof
     tight = hw.snap_fit_tight_gap_mm  # 0.05 mm
     cap_w = hw.cam_port_ear_thickness_mm if is_port else hw.cam_stbd_ear_thickness_mm
     max_bore_r = (hw.cam_port_wide_saddle_dia_mm if is_port else hw.cam_stbd_hub_recess_dia_mm) * 0.5
-    arch_od_r = max_bore_r + 2.05
-    ped_half = 8.20
-    leg_in = ped_half + tight         # 8.25 mm (+0.05 mm tight fit outside +/-8.20 mm ear pedestal!)
-    leg_out = leg_in + 1.85           # 10.10 mm
-    flange_h = 2.05
+    crown_h = max_bore_r + (1.45 if is_port else 1.65)  # 6.35 mm (Port) / 4.48 mm (Stbd) slim low-profile dome!
 
-    with BuildPart() as flange_bp:
+    neck_half = 6.35
+    leg_in = neck_half + tight        # 6.40 mm (+0.05 mm snug fit on +/-6.35 mm recessed pedestal neck!)
+    leg_out = 7.70                    # 15.40 mm total span — 100% FLUSH with +/-7.70 mm lower pedestal!
+    z_leg_bot = -2.65                 # Clears z_neck_sh = -2.85 mm by 0.20 mm so cap seats tight on Z=0 split-plane!
+    z_dome_base = 0.55
+
+    def _dome_outer_loop() -> list[tuple[float, float]]:
+        n_dome = 32
+        pts: list[tuple[float, float]] = [
+            (-leg_out + 0.35, z_leg_bot),
+            (-leg_out, z_leg_bot + 0.35),
+        ]
+        for i in range(n_dome + 1):
+            u = -1.0 + 2.0 * (i / n_dome)  # -1 .. +1 across [-leg_out .. +leg_out]
+            ang = 0.5 * math.pi * u
+            c_val = math.cos(ang)
+            dome_frac = 0.62 * (c_val ** 0.78) + 0.38 * (c_val * c_val)
+            pts.append((leg_out * u, z_dome_base + (crown_h - z_dome_base) * dome_frac))
+        pts.append((+leg_out, z_leg_bot + 0.35))
+        pts.append((+leg_out - 0.35, z_leg_bot))
+        # Inner cavity + twin snap barbs engaging +/-6.35 -> +/-5.70 mm pedestal grooves at Z_rel = -1.45 mm:
+        barb_tip_x = neck_half - 0.52  # 5.83 mm (+0.52 mm crisp zero-slop catch per side!)
+        pts.extend([
+            (+leg_in, z_leg_bot),
+            (+leg_in, -2.12),
+            (+barb_tip_x, -1.55),
+            (+barb_tip_x, -1.35),
+            (+leg_in, -0.78),
+            (+leg_in, 0.0),
+            (-leg_in, 0.0),
+            (-leg_in, -0.78),
+            (-barb_tip_x, -1.35),
+            (-barb_tip_x, -1.55),
+            (-leg_in, -2.12),
+            (-leg_in, z_leg_bot),
+        ])
+        return pts
+
+    with BuildPart() as body_bp:
         with BuildSketch(Plane.XZ):
-            with Locations((0.0, flange_h * 0.5)):
-                Rectangle(2.0 * leg_out, flange_h)
-            # Tightened snap barbs engaging +/-8.20 -> +/-7.35 mm pedestal grooves centered at Z_rel = -1.50 mm!
-            for s_x in (-1.0, 1.0):
-                Polygon(
-                    (s_x * leg_in, 0.0),
-                    (s_x * leg_out, 0.0),
-                    (s_x * leg_out, -2.65),
-                    (s_x * leg_in, -2.65),
-                    (s_x * leg_in, -2.35),
-                    (s_x * (ped_half - 0.68), -1.62),
-                    (s_x * (ped_half - 0.68), -1.38),
-                    (s_x * leg_in, -0.65),
-                    align=None,
-                )
+            Polygon(*_dome_outer_loop(), align=None)
         extrude(amount=cap_w * 0.5, both=True)
 
-    with BuildPart() as arch_bp:
-        with BuildSketch(Plane.XZ):
-            Circle(arch_od_r)
-        extrude(amount=cap_w * 0.5, both=True)
+    # Support-free (<=45 deg from Z=0 print bed!) 3-station rounded outer-dome bevel:
+    # Smoothly narrows & domes the outer lateral face and crown (+Y on Port, -Y on Starboard) with 35 distinct vertices/station!
+    taper_d = 1.55 if is_port else 1.05
+    s_out = 1.0 if is_port else -1.0
+    y_bed_face = s_out * (cap_w * 0.5)
+    with BuildPart() as outer_dome_bevel_cut:
+        with Locations((0.0, s_out * (cap_w * 0.5 - 0.5 * taper_d + 0.5), 0.5 * (crown_h + z_leg_bot))):
+            Box(2.0 * leg_out + 4.0, taper_d + 1.0, (crown_h - z_leg_bot) + 4.0)
 
-    with BuildPart() as lower_arch_cut:
-        with Locations((0.0, 0.0, -arch_od_r)):
-            Box(2.0 * arch_od_r + 0.4, cap_w + 4.0, 2.0 * arch_od_r)
+    def _solid_dome_silhouette(inset_s: float) -> list[tuple[float, float]]:
+        n_d = 32
+        x_w = leg_out - 0.42 * inset_s
+        z_pk = crown_h - inset_s
+        pts_s: list[tuple[float, float]] = [(-x_w, z_leg_bot - 1.5)]
+        for i in range(n_d + 1):
+            u = -1.0 + 2.0 * (i / n_d)
+            cm = math.cos(0.5 * math.pi * u)
+            df = 0.62 * (cm ** 0.78) + 0.38 * (cm * cm)
+            pts_s.append((x_w * u, z_dome_base + (z_pk - z_dome_base) * df))
+        pts_s.append((+x_w, z_leg_bot - 1.5))
+        return pts_s
+
+    st_mask = [
+        (-(y_bed_face + s_out * 0.05), taper_d),
+        (-(y_bed_face - s_out * (0.55 * taper_d)), 0.34 * taper_d),
+        (-(y_bed_face - s_out * (taper_d + 0.15)), 0.0),
+    ]
+    if st_mask[0][0] > st_mask[-1][0]:
+        st_mask = list(reversed(st_mask))
+    with BuildPart() as keep_mask_bp:
+        for off_m, ins_m in st_mask:
+            with BuildSketch(Plane.XZ.offset(off_m)):
+                Polygon(*_solid_dome_silhouette(ins_m), align=None)
+        loft(ruled=True)
+
+    outer_trim = outer_dome_bevel_cut.part - keep_mask_bp.part
 
     with BuildPart() as cut_bp:
         if is_port:
-            # Local Y in [-3.80, +3.80] corresponds to global Y in [+12.80, +20.40]:
-            # Wide .375" (9.80 mm) bore across [-3.80 .. +0.45], .240" (6.35 mm) pin bore across [+0.45 .. +2.45], solid [+2.45..+3.80]!
-            with BuildSketch(Plane.XZ.offset(-0.5 * (-3.95 + 0.45))):
+            # Local Y in [-3.675, +3.675] corresponds to global Y in [+12.80, +20.15]:
+            # Wide .375" (9.80 mm) bore across [-3.675 .. +0.575] (Y=+12.80..+17.05),
+            # Narrow .240" (6.35 mm) pin bore across [+0.575 .. +2.475] (Y=+17.05..+18.95), solid end wall [+2.475..+3.675]!
+            y_loc_in = -cap_w * 0.5 - 0.20
+            y_loc_step = (hw.cam_body_nom_w_mm * 0.5 + hw.cam_port_wide_reach_mm + 0.21) - (12.80 + cap_w * 0.5)
+            y_loc_end = (hw.cam_body_nom_w_mm * 0.5 + hw.cam_port_pin_reach_mm + 0.15) - (12.80 + cap_w * 0.5)
+            with BuildSketch(Plane.XZ.offset(-0.5 * (y_loc_in + y_loc_step))):
                 Circle(hw.cam_port_wide_saddle_dia_mm * 0.5)
-            extrude(amount=0.5 * (0.45 - (-3.95)), both=True)
-            with BuildSketch(Plane.XZ.offset(-0.5 * (0.40 + 2.45))):
+            extrude(amount=0.5 * (y_loc_step - y_loc_in), both=True)
+            with BuildSketch(Plane.XZ.offset(-0.5 * (y_loc_step - 0.08 + y_loc_end))):
                 Circle(hw.cam_port_pin_saddle_dia_mm * 0.5)
-            extrude(amount=0.5 * (2.45 - 0.40), both=True)
+            extrude(amount=0.5 * (y_loc_end - (y_loc_step - 0.08)), both=True)
         else:
-            # Local Y in [-3.20, +3.20] corresponds to global Y in [-19.20, -12.80]:
-            # .212" (5.66 mm) hub bore across [-0.25 .. +3.35], solid outer wall [-3.20 .. -0.25]!
-            with BuildSketch(Plane.XZ.offset(-0.5 * (-0.25 + 3.35))):
+            # Local Y in [-2.325, +2.325] corresponds to global Y in [-17.45, -12.80]:
+            # .212" (5.66 mm) hub bore from inner face (+2.325) out to Y=-16.15 (local Y = -16.15 - (-15.125) = -1.025),
+            # leaving solid 1.30 mm outer thrust wall [-2.325 .. -1.025]!
+            y_loc_hub_lo = -16.15 - (-(12.80 + cap_w * 0.5))
+            y_loc_hub_hi = cap_w * 0.5 + 0.20
+            with BuildSketch(Plane.XZ.offset(-0.5 * (y_loc_hub_lo + y_loc_hub_hi))):
                 Circle(hw.cam_stbd_hub_recess_dia_mm * 0.5)
-            extrude(amount=0.5 * (3.35 - (-0.25)), both=True)
+            extrude(amount=0.5 * (y_loc_hub_hi - y_loc_hub_lo), both=True)
 
-    raw_cap = (flange_bp.part + (arch_bp.part - lower_arch_cut.part)) - cut_bp.part
+    raw_cap = (body_bp.part - outer_trim) - cut_bp.part
     cap_solids = raw_cap.solids().sort_by(SortBy.VOLUME)
     assert len(cap_solids) == 1, f"Expected 1 solid for snap gimbal keeper, got {len(cap_solids)}"
     cap = cap_solids[0]
-    y_bed = cap_w * 0.5 if is_port else -cap_w * 0.5
-    gk_fil_edges = [
+    # Smooth the 45-deg-to-horizontal crease line along the upper dome shoulder for a continuous organic crown!
+    crease_y = y_bed_face - s_out * taper_d
+    crease_edges = [
         e for e in cap.edges()
-        if e.center().Z > 1.5 and abs(e.center().Y - y_bed) > 0.25 and abs(e.center().X) > max_bore_r + 1.5
+        if abs(e.center().Y - crease_y) < 0.12 and e.center().Z > z_dome_base + 0.3
     ]
-    cap = _safe_fillet(cap, gk_fil_edges, radius=0.65)
+    cap = _safe_fillet(cap, crease_edges, radius=0.85)
     cap.label = f"gimbal-keeper-{'port' if is_port else 'stbd'}"
     cap.color = Color(0.26, 0.28, 0.32, 1.0)
     return cap

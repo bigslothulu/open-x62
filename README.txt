@@ -60,20 +60,20 @@ into the Bambu Studio Filament Rack — press `1`, `2`, or `3` on the object:
 
 3. 3-FILAMENT STRUCTURAL, SNAP-FIT & 1S 18650 FLIGHT TEST SUMMARY
 -----------------------------------------------------------------
-(Unified 63.003 cm^3 B-Rep + 86.5 g fixed donor drivetrain/avionics/P30B 18650)
+(Unified 61.386 cm^3 B-Rep + 86.5 g fixed donor drivetrain/avionics/P30B 18650)
 
   Metric                    Slot 1 ASA-CF08    Slot 2 LW (Hyb)   Slot 2 LW (100%)   Slot 3 PLA Pro
   ------------------------  ----------------   ---------------   ----------------   --------------
-  Sliced 12-Part Kit Mass        40.06 g           27.51 g           25.22 g            46.52 g
-  All-Up Weight (w/ 18650)      126.56 g          114.01 g          111.72 g           133.02 g
+  Sliced 12-Part Kit Mass        39.55 g           27.02 g           24.90 g            45.93 g
+  All-Up Weight (w/ 18650)      126.05 g          113.52 g          111.40 g           132.43 g
   Arm Tip Stiffness (k)       19.82 N/mm         5.38 N/mm         5.38 N/mm         17.29 N/mm
   1st Arm Bending Freq          278.9 Hz          147.2 Hz          147.2 Hz           259.0 Hz
-  4G Pull-Out Stress FoS         62.48 x           33.14 x           33.82 x            79.26 x
+  4G Pull-Out Stress FoS         62.73 x           33.28 x           33.91 x            79.62 x
   Min Snap Elastic FoS            1.15 x            1.53 x            1.53 x             1.63 x
   Snap Fracture Margin        4.1-15.3 x        5.6-20.7 x        5.6-20.7 x        20.2-75.2 x
-  1x 18650 Hover Time          30.47 min         36.12 min         37.30 min          28.03 min
-  Mixed 70/30 Flight Time      33.95 min         39.98 min         41.23 min          31.33 min
-  Peak 1S Thrust-to-Weight       2.15 : 1          2.39 : 1          2.43 : 1           2.04 : 1
+  1x 18650 Hover Time          30.68 min         36.37 min         37.47 min          28.25 min
+  Mixed 70/30 Flight Time      34.18 min         40.23 min         41.42 min          31.57 min
+  Peak 1S Thrust-to-Weight       2.16 : 1          2.40 : 1          2.44 : 1           2.05 : 1
   0.45 MPa HDT (Hot Car)     103 C (SAFE)       54 C (No)         54 C (No)          53 C (No)
 
 
@@ -86,7 +86,9 @@ into the Bambu Studio Filament Rack — press `1`, `2`, or `3` on the object:
     windows on both flanks AND at the outer end of each arm.
   * 1x Front Motorized Camera Gimbal: .972" main body (25.60 mm clear fork gap),
     Port .375"/.240" stepped trunnion, Starboard .212" white servo hub +
-    .130" x .040" anti-rotation tang in a 3.56 x 1.70 mm vertical slot.
+    .130" x .040" anti-rotation tang in a 3.56 x 1.70 mm vertical slot, with
+    narrowed/sculpted 2.95 mm lower fork pedestals and flush-fitting 15.40 mm
+    continuous-dome snap keeper caps.
   * 1x Downward Belly CMOS Camera: 8.0 x 8.0 mm module in an 8.55 x 8.55 mm
     pocket (X=-18.8 mm), .236" (6.00 mm) lens hole, 5.76 mm ribbon slot, and
     integrated continuous-fiber XY snap arms.
@@ -99,7 +101,9 @@ into the Bambu Studio Filament Rack — press `1`, `2`, or `3` on the object:
         push-down snaps (zero tilting, clear of u.FL, crystal & soldered wires).
       - Upper 180-deg-rotated XQ-LS-X68RX FC PCB (.990" x 1.940" x .036") at
         Z = 11.50 mm (+X = JST front, -X = ANT/LED rear): 8x .063" tapered
-        locating pegs + 4x edge snap clips + ~5 mm side wiring gutters.
+        locating pegs + 4x 10.6 mm continuous-fiber XY cantilever corner
+        flexures (soft ~3.8 N/mm give, 0.89 mm deep PCB overlap) + ~5.4 mm side
+        wiring gutters.
 
 
 5. REPOSITORY FILE STRUCTURE
@@ -141,7 +145,8 @@ into the Bambu Studio Filament Rack — press `1`, `2`, or `3` on the object:
      Z = 5.15 mm (3.95 mm clear underneath for the white ZIF connectors).
   4. Upper Flight Controller (XQ-LS-X68RX): Orient white JST FORWARD (+X) and
      ANT/LED AFT (-X). Align the 8x .063" holes over the 8 tapered pegs at
-     Z = 11.50 mm and press down past the 4 outward edge snap clips.
+     Z = 11.50 mm and press down past the 4 soft-give continuous-fiber XY
+     corner flexures (0.89 mm PCB catch overlap).
   5. 90-Deg Motor & Gearbox Pods (4x): Seat each .690" drum + .394" motor into
      its cradle, align the top cap's 3 holes over the 3x .044" stub pins, hook
      the front toe under the outer hood, and snap the rear pinch prongs shut.

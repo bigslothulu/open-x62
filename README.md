@@ -29,20 +29,20 @@ Open **[`bambu-p1s/open-x62-p1s.3mf`](./bambu-p1s/open-x62-p1s.3mf)** directly i
 
 ![Open-X62 3-Filament Test Suite](./material-comparison-plots.png)
 
-Evaluated on the exact 12-solid OpenCASCADE B-Rep (`63.003 cm³` total solid volume + `86.5 g` fixed donor X62 drivetrain, gimbal, dual PCBs & Molicel P30B `18650` cell; full data in [`material-comparison-results.json`](./material-comparison-results.json)):
+Evaluated on the exact 12-solid OpenCASCADE B-Rep (`61.386 cm³` total solid volume + `86.5 g` fixed donor X62 drivetrain, gimbal, dual PCBs & Molicel P30B `18650` cell; full data in [`material-comparison-results.json`](./material-comparison-results.json)):
 
 | Engineering Test Metric | Slot `1`: Polymaker Fiberon ASA-CF08 | Slot `2`: Inland LW-PLA (Foamed + `202 °C` Snaps) | Slot `2`: Inland LW-PLA (`100%` Foamed) | Slot `3`: Inland PLA Pro (PLA+) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Sliced 12-Part Kit Mass** | **`40.06 g`** | **`27.51 g`** (`-31%`) | **`25.22 g`** (`-37%`) | **`46.52 g`** (`+16%`) |
-| **All-Up Flight Weight (`AUW`)** | `126.56 g` | `114.01 g` | `111.72 g` | `133.02 g` |
+| **Sliced 12-Part Kit Mass** | **`39.55 g`** | **`27.02 g`** (`-32%`) | **`24.90 g`** (`-37%`) | **`45.93 g`** (`+16%`) |
+| **All-Up Flight Weight (`AUW`)** | `126.05 g` | `113.52 g` | `111.40 g` | `132.43 g` |
 | **Arm Tip Stiffness (`k`, sliced)** | **`19.82 N/mm`** | `5.38 N/mm` | `5.38 N/mm` | **`17.29 N/mm`** |
 | **1st Arm Bending Natural Freq** | **`278.9 Hz`** | `147.2 Hz` | `147.2 Hz` | **`259.0 Hz`** |
-| **`4G` Pull-Out Bending Safety Factor** | `62.48×` | `33.14×` | `33.82×` | **`79.26×`** |
+| **`4G` Pull-Out Bending Safety Factor** | `62.73×` | `33.28×` | `33.91×` | **`79.62×`** |
 | **Min Snap-Fit Elastic Yield FoS** | `1.15×` | `1.53×` | `1.53×` | **`1.63×`** |
 | **Snap Fracture Ductility Margin** | `4.1–15.3×` | `5.6–20.7×` | `5.6–20.7×` | **`20.2–75.2×`** |
-| **`1× 18650` Hover Time (to `3.15 V`)** | `30.47 min` | **`36.12 min`** | **`37.30 min`** | `28.03 min` |
-| **Mixed `70%` Hover / `30%` Cruise** | `33.95 min` | **`39.98 min`** | **`41.23 min`** | `31.33 min` |
-| **Peak `1S` Thrust-to-Weight (`TWR`)** | `2.15 : 1` | **`2.39 : 1`** | **`2.43 : 1`** | `2.04 : 1` |
+| **`1× 18650` Hover Time (to `3.15 V`)** | `30.68 min` | **`36.37 min`** | **`37.47 min`** | `28.25 min` |
+| **Mixed `70%` Hover / `30%` Cruise** | `34.18 min` | **`40.23 min`** | **`41.42 min`** | `31.57 min` |
+| **Peak `1S` Thrust-to-Weight (`TWR`)** | `2.16 : 1` | **`2.40 : 1`** | **`2.44 : 1`** | `2.05 : 1` |
 | **`0.45 MPa` HDT (Hot-Car Safe?)** | **`103 °C` (Yes)** | `54 °C` (Flight OK, no hot car) | `54 °C` (Flight OK, no hot car) | `53 °C` (Flight OK, no hot car) |
 
 ### Which Filament Should You Pick?
@@ -60,11 +60,11 @@ Evaluated on the exact 12-solid OpenCASCADE B-Rep (`63.003 cm³` total solid vol
 ### Center-Snap + Anti-Spin Pegged Landing Feet & Spoked Pod Floors
 ![Center-Snap Pegged Landing Feet](./x62-rev13-center-snap-feet-preview.png)
 
-### Dual-PCB Avionics Bay, `3.95 mm` Underside ZIF Clearance, Full-Width Ribbon Corridor & Symmetrical XY Leaf-Spring Snaps
+### Dual-PCB Avionics Bay, `3.95 mm` Underside ZIF Clearance, Soft-Give `0.89 mm`-Overlap FC XY Flexures & Camera Board XY Snaps
 ![Avionics Bay & XY Board Snaps](./x62-rev13-bay-and-belly-cam-preview.png)
 
-### Tapered Front Gimbal Fork (`.972"` Body, Stepped Port Trunnion & Starboard Rectangular Tang Slot)
-![Tapered Gimbal Fork Mounts](./x62-rev13-gimbal-mount-preview.png)
+### Narrowed & Smoothed Front Gimbal Fork + Flush Continuous-Dome Camera Snap Keepers
+![Narrowed & Smoothed Gimbal Fork Mounts](./x62-rev13-gimbal-mount-preview.png)
 
 ### Historical Aero-Structural Optimization & Multi-Cell Li-Ion Trade Study
 | 4-Iteration BEMT + Hoerner Aero Optimization | 10-Configuration Li-Ion Cell Endurance Trade Study |

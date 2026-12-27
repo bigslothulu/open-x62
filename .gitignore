@@ -1,0 +1,11 @@
+# Python bytecode
+*.py[cod]
+
+# Machine G-code and temporary local slicer exports
+*.gcode
+*.gcode.3mf
+Untitled.stl
+**/Untitled.stl
+
+# Temporary debug renders
+debug-*.png

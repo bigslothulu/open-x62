@@ -1,0 +1,189 @@
+{
+  "revision": "open-x62-unified-rev14-smooth-pods-filleted-watertight",
+  "locked-battery": "1x-18650-1s1p",
+  "fastener-architecture": "100% tool-free plastic snap-fit + integrated XY downward-cam snap bezel (Fix A) + fused 9.5 mm front stops + cutaway 18650 deck",
+  "variant": "open-x62",
+  "material": "Open-X62 Unified Airframe (ASA-CF08 / Foaming LW-PLA / Inland PLA Pro)",
+  "taper-gimbal-fork-struts": true,
+  "down-cam-integrated-snaps": true,
+  "motor-mount-architecture": {
+    "type": "Caliper-exact .690x.445 in drum (+ 4x .0875x.056 in tabs) + .394 in motor + 3x .044 in top stub-pin indexing snap-cap",
+    "drum-bore-dia-mm": 17.78,
+    "drum-smooth-outer-dia-mm": 23.6,
+    "drum-pocket-depth-mm": 11.35,
+    "side-tab-relief-x4-dia-protrude-mm": [
+      2.223,
+      1.422
+    ],
+    "top-boss-clear-hole-dia-mm": 8.35,
+    "top-stub-pin-holes-x3-orbit-r-dia-mm": [
+      6.096,
+      1.55
+    ],
+    "top-stub-pin-angles-from-motor-deg": [
+      90.0,
+      180.0,
+      270.0
+    ],
+    "horiz-sleeve-channel-w-mm": 10.25,
+    "horiz-sleeve-inboard-len-mm": 27.2,
+    "phantom-caliper-motor-module-fit-verified": true
+  },
+  "dual-pcb-avionics-bay-architecture": {
+    "bay-clear-depth-mm": 20.6,
+    "cam-pcb-lxwxh-mm": [
+      27.99,
+      18.06,
+      4.67
+    ],
+    "cam-pcb-shelf-z-mm": 2.35,
+    "fc-pcb-lxwxh-mm": [
+      49.28,
+      25.15,
+      10.39
+    ],
+    "fc-pcb-shelf-z-mm": 11.35,
+    "fc-pcb-locating-pins-count": 8,
+    "phantom-dual-pcbs-fit-verified": true
+  },
+  "gimbal-and-downward-cam-architecture": {
+    "gimbal-clear-inner-gap-mm": 25.6,
+    "gimbal-pivot-xz-mm": [
+      55.0,
+      15.0
+    ],
+    "port-stepped-saddle-dias-mm": [
+      9.8,
+      6.35
+    ],
+    "starboard-hub-and-rect-tang-slot-mm": [
+      5.66,
+      3.56,
+      1.7
+    ],
+    "downward-cam-square-pocket-mm": [
+      8.55,
+      8.55
+    ],
+    "downward-cam-lens-hole-dia-mm": 6.0,
+    "phantom-gimbal-and-belly-cam-verified": true
+  },
+  "stock-x62-rotor-layout-mm": {
+    "front-prop-xy": [
+      70.5,
+      92.5
+    ],
+    "rear-prop-xy": [
+      -70.5,
+      84.0
+    ],
+    "front-lateral-span-mm": 185.0,
+    "rear-lateral-span-mm": 168.0,
+    "fore-aft-pitch-mm": 141.0,
+    "diagonal-wheelbase-mm": 225.91
+  },
+  "frame-bbox-mm": [
+    164.58,
+    208.59,
+    26.2
+  ],
+  "fits-p1s-256mm-bed": true,
+  "port-starboard-arm-symmetry-diff-mm3": 0.0,
+  "open-front-camera-fov-unobstructed": true,
+  "arm-closed-single-face-front-and-rear": true,
+  "min-arm-section-area-mm2": 49.75,
+  "min-adj-prop-tip-clearance-mm": 33.26,
+  "min-prop-to-18650-clearance-mm": 26.7,
+  "arm-midspan-area-mm2": 50.24,
+  "arm-midspan-I-bend-mm4": 901.83,
+  "arm-midspan-I-lat-mm4": 521.92,
+  "arm-midspan-J-polar-mm4": 1423.75,
+  "arm-bending-EI-N-mm2": 3257415.7,
+  "arm-cantilever-stiffness-N-per-mm": 18.89,
+  "arm-tip-deflection-at-1N-mm": 0.0529,
+  "clearance-assertions-passed": true,
+  "model-architecture": "unified-single-geometry-multi-filament-3mf",
+  "full-plate-p1s-bbox-mm": [
+    248.55,
+    208.59,
+    26.2
+  ],
+  "volumes-cm3": {
+    "unibody-frame": 47.636,
+    "dorsal-18650-deck": 9.896,
+    "pod-90deg-clamp-caps-x4": 3.171,
+    "gimbal-retainer-caps-x2": 0.977,
+    "landing-skids-x4": 1.408,
+    "total-kit-cm3": 63.089
+  },
+  "filament-variants-on-unified-geometry": {
+    "asa-cf08": {
+      "label": "Polymaker Fiberon ASA-CF08",
+      "bambu-3mf": "bambu-p1s/open-x62-asa-cf08-p1s.3mf",
+      "slicer-summary": "275C / 100C PEI | flow 0.96 | 0.16mm | 3 Arachne walls | 7% Gyroid",
+      "solid-equiv-kit-mass-g": 66.02,
+      "est-sliced-kit-mass-g": 39.16,
+      "est-sliced-frame-mass-g": 28.99,
+      "est-sliced-deck-mass-g": 6.02,
+      "est-sliced-hardware-mass-g": 4.15,
+      "all-up-flight-weight-auw-g": 125.66,
+      "arm-cantilever-stiffness-sliced-N-per-mm": 19.82,
+      "arm-1st-natural-freq-Hz": 278.9,
+      "4G-pullout-structural-safety-factor": 62.93,
+      "hover-endurance-min": 30.83,
+      "max-thrust-to-weight-ratio": 2.16,
+      "hdt-045mpa-c": 103.0
+    },
+    "lw-pla-hybrid-snaps": {
+      "label": "Inland Active-Foaming LW-PLA (245C Foamed Airframe + 202C Unfoamed Snaps)",
+      "bambu-3mf": "bambu-p1s/open-x62-lw-pla-p1s.3mf",
+      "slicer-summary": "245C / 60C PEI | flow 0.54 | 0.20mm | 3 Arachne walls | 8% Gyroid",
+      "solid-equiv-kit-mass-g": 44.55,
+      "est-sliced-kit-mass-g": 27.39,
+      "est-sliced-frame-mass-g": 18.66,
+      "est-sliced-deck-mass-g": 3.82,
+      "est-sliced-hardware-mass-g": 4.91,
+      "all-up-flight-weight-auw-g": 113.89,
+      "arm-cantilever-stiffness-sliced-N-per-mm": 5.38,
+      "arm-1st-natural-freq-Hz": 147.2,
+      "4G-pullout-structural-safety-factor": 33.17,
+      "hover-endurance-min": 36.18,
+      "max-thrust-to-weight-ratio": 2.39,
+      "hdt-045mpa-c": 54.0
+    },
+    "lw-pla-all-foamed": {
+      "label": "Inland Active-Foaming LW-PLA (100% Foamed Single Plate 245C)",
+      "bambu-3mf": "bambu-p1s/open-x62-lw-pla-p1s.3mf",
+      "slicer-summary": "245C / 60C PEI | flow 0.54 | 0.20mm | 3 Arachne walls | 8% Gyroid",
+      "solid-equiv-kit-mass-g": 41.56,
+      "est-sliced-kit-mass-g": 25.11,
+      "est-sliced-frame-mass-g": 18.66,
+      "est-sliced-deck-mass-g": 3.82,
+      "est-sliced-hardware-mass-g": 2.62,
+      "all-up-flight-weight-auw-g": 111.61,
+      "arm-cantilever-stiffness-sliced-N-per-mm": 5.38,
+      "arm-1st-natural-freq-Hz": 147.2,
+      "4G-pullout-structural-safety-factor": 33.85,
+      "hover-endurance-min": 37.37,
+      "max-thrust-to-weight-ratio": 2.44,
+      "hdt-045mpa-c": 54.0
+    },
+    "pla-pro": {
+      "label": "Inland PLA Pro (PLA+)",
+      "bambu-3mf": "bambu-p1s/open-x62-pla-pro-p1s.3mf",
+      "slicer-summary": "215C / 55C PEI | flow 0.98 | 0.16mm | 3 Arachne walls | 8% Gyroid",
+      "solid-equiv-kit-mass-g": 76.67,
+      "est-sliced-kit-mass-g": 45.81,
+      "est-sliced-frame-mass-g": 33.92,
+      "est-sliced-deck-mass-g": 7.05,
+      "est-sliced-hardware-mass-g": 4.84,
+      "all-up-flight-weight-auw-g": 132.31,
+      "arm-cantilever-stiffness-sliced-N-per-mm": 17.29,
+      "arm-1st-natural-freq-Hz": 259.0,
+      "4G-pullout-structural-safety-factor": 79.68,
+      "hover-endurance-min": 28.28,
+      "max-thrust-to-weight-ratio": 2.06,
+      "hdt-045mpa-c": 53.0
+    }
+  }
+}

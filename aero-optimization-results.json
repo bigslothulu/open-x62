@@ -1,0 +1,1042 @@
+{
+  "solver-disclosure": "First-Principles Glauert BEMT Rotor-Slipstream + Hoerner Low-Re Drag evaluated on exact OpenCASCADE 3D B-Rep cross-sections (not 3D Navier-Stokes RANS CFD).",
+  "objective": "0.70 * P-hover-aero + 0.30 * P-cruise-aero(10 m/s), stiffness >= baseline, Z=0 bed >= 4.6 mm",
+  "asa-cf08": {
+    "variant": "asa-cf08",
+    "material": "Polymaker Fiberon ASA-CF08",
+    "stiffness-constraint-max-defl-mm": 0.095,
+    "history": [
+      {
+        "iteration": 0,
+        "stage": "Rev 2 Baseline",
+        "brep-evaluations": 1,
+        "params": {
+          "arm-root-w-mm": 13.0,
+          "arm-tip-w-mm": 10.2,
+          "arm-root-h-mm": 10.8,
+          "arm-tip-h-mm": 9.2,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 52.18,
+          "frame-mass-g": 36.38,
+          "deck-mass-g": 13.26,
+          "auw-g": 138.68,
+          "tip-deflection-1N-mm": 0.0815,
+          "min-arm-bed-flat-mm": 5.9,
+          "hover-download-mN": 36.97,
+          "hover-download-pct": 2.65,
+          "hover-power-aero-W": 9.165,
+          "fwd-cda-cm2": 11.78,
+          "fwd-drag-10ms-mN": 72.14,
+          "cruise-pitch-deg": 2.99,
+          "cruise-power-aero-W": 5.762,
+          "weighted-power-aero-W": 8.1443,
+          "est-18650-endurance-min": 30.49
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 14.3,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 11.47,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 9.4,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.77,
+            "b-mm": 8.08,
+            "cd-z": 0.751,
+            "df-dl-mN-per-cm": 2.862
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.77,
+            "b-mm": 7.5,
+            "cd-z": 0.601,
+            "df-dl-mN-per-cm": 2.635
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.76,
+            "b-mm": 7.65,
+            "cd-z": 0.744,
+            "df-dl-mN-per-cm": 2.675
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.54,
+            "b-mm": 8.53,
+            "cd-z": 0.791,
+            "df-dl-mN-per-cm": 1.767
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 2.08,
+            "b-mm": 12.17,
+            "cd-z": 1.022,
+            "df-dl-mN-per-cm": 0.33
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 1,
+        "stage": "Planform Taper & Prop-Wash Width",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 11.4,
+          "arm-tip-w-mm": 8.0,
+          "arm-root-h-mm": 11.4,
+          "arm-tip-h-mm": 9.2,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 50.36,
+          "frame-mass-g": 34.55,
+          "deck-mass-g": 13.26,
+          "auw-g": 136.86,
+          "tip-deflection-1N-mm": 0.0901,
+          "min-arm-bed-flat-mm": 4.37,
+          "hover-download-mN": 25.5,
+          "hover-download-pct": 1.86,
+          "hover-power-aero-W": 8.878,
+          "fwd-cda-cm2": 14.48,
+          "fwd-drag-10ms-mN": 88.7,
+          "cruise-pitch-deg": 3.74,
+          "cruise-power-aero-W": 5.758,
+          "weighted-power-aero-W": 7.9421,
+          "est-18650-endurance-min": 31.21
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.39,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 9.8,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 7.87,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.68,
+            "b-mm": 6.59,
+            "cd-z": 0.626,
+            "df-dl-mN-per-cm": 1.905
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.67,
+            "b-mm": 5.97,
+            "cd-z": 0.538,
+            "df-dl-mN-per-cm": 1.837
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.67,
+            "b-mm": 5.99,
+            "cd-z": 0.648,
+            "df-dl-mN-per-cm": 1.786
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.47,
+            "b-mm": 6.65,
+            "cd-z": 0.723,
+            "df-dl-mN-per-cm": 1.231
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 2.06,
+            "b-mm": 12.17,
+            "cd-z": 1.023,
+            "df-dl-mN-per-cm": 0.323
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 2,
+        "stage": "Ogive Crown & Lower Wake Bevel",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 11.4,
+          "arm-tip-w-mm": 8.0,
+          "arm-root-h-mm": 11.4,
+          "arm-tip-h-mm": 9.2,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 50.36,
+          "frame-mass-g": 34.55,
+          "deck-mass-g": 13.26,
+          "auw-g": 136.86,
+          "tip-deflection-1N-mm": 0.0901,
+          "min-arm-bed-flat-mm": 4.37,
+          "hover-download-mN": 25.5,
+          "hover-download-pct": 1.86,
+          "hover-power-aero-W": 8.878,
+          "fwd-cda-cm2": 14.48,
+          "fwd-drag-10ms-mN": 88.7,
+          "cruise-pitch-deg": 3.74,
+          "cruise-power-aero-W": 5.758,
+          "weighted-power-aero-W": 7.9421,
+          "est-18650-endurance-min": 31.21
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.39,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 9.8,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 7.87,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.68,
+            "b-mm": 6.59,
+            "cd-z": 0.626,
+            "df-dl-mN-per-cm": 1.905
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.67,
+            "b-mm": 5.97,
+            "cd-z": 0.538,
+            "df-dl-mN-per-cm": 1.837
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.67,
+            "b-mm": 5.99,
+            "cd-z": 0.648,
+            "df-dl-mN-per-cm": 1.786
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.47,
+            "b-mm": 6.65,
+            "cd-z": 0.723,
+            "df-dl-mN-per-cm": 1.231
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 2.06,
+            "b-mm": 12.17,
+            "cd-z": 1.023,
+            "df-dl-mN-per-cm": 0.323
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 3,
+        "stage": "Stiffness-Constrained Depth Taper",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 11.4,
+          "arm-tip-w-mm": 8.0,
+          "arm-root-h-mm": 11.4,
+          "arm-tip-h-mm": 9.2,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 50.36,
+          "frame-mass-g": 34.55,
+          "deck-mass-g": 13.26,
+          "auw-g": 136.86,
+          "tip-deflection-1N-mm": 0.0901,
+          "min-arm-bed-flat-mm": 4.37,
+          "hover-download-mN": 25.5,
+          "hover-download-pct": 1.86,
+          "hover-power-aero-W": 8.878,
+          "fwd-cda-cm2": 14.48,
+          "fwd-drag-10ms-mN": 88.7,
+          "cruise-pitch-deg": 3.74,
+          "cruise-power-aero-W": 5.758,
+          "weighted-power-aero-W": 7.9421,
+          "est-18650-endurance-min": 31.21
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.39,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 9.8,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 7.87,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.68,
+            "b-mm": 6.59,
+            "cd-z": 0.626,
+            "df-dl-mN-per-cm": 1.905
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.67,
+            "b-mm": 5.97,
+            "cd-z": 0.538,
+            "df-dl-mN-per-cm": 1.837
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.67,
+            "b-mm": 5.99,
+            "cd-z": 0.648,
+            "df-dl-mN-per-cm": 1.786
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.47,
+            "b-mm": 6.65,
+            "cd-z": 0.723,
+            "df-dl-mN-per-cm": 1.231
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 2.06,
+            "b-mm": 12.17,
+            "cd-z": 1.023,
+            "df-dl-mN-per-cm": 0.323
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 4,
+        "stage": "Dorsal Boat-Tail Wake Recovery",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 11.4,
+          "arm-tip-w-mm": 8.0,
+          "arm-root-h-mm": 11.4,
+          "arm-tip-h-mm": 9.2,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 50.36,
+          "frame-mass-g": 34.55,
+          "deck-mass-g": 13.26,
+          "auw-g": 136.86,
+          "tip-deflection-1N-mm": 0.0901,
+          "min-arm-bed-flat-mm": 4.37,
+          "hover-download-mN": 25.5,
+          "hover-download-pct": 1.86,
+          "hover-power-aero-W": 8.878,
+          "fwd-cda-cm2": 14.48,
+          "fwd-drag-10ms-mN": 88.7,
+          "cruise-pitch-deg": 3.74,
+          "cruise-power-aero-W": 5.758,
+          "weighted-power-aero-W": 7.9421,
+          "est-18650-endurance-min": 31.21
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.39,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 9.8,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 7.87,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.68,
+            "b-mm": 6.59,
+            "cd-z": 0.626,
+            "df-dl-mN-per-cm": 1.905
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.67,
+            "b-mm": 5.97,
+            "cd-z": 0.538,
+            "df-dl-mN-per-cm": 1.837
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.67,
+            "b-mm": 5.99,
+            "cd-z": 0.648,
+            "df-dl-mN-per-cm": 1.786
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.47,
+            "b-mm": 6.65,
+            "cd-z": 0.723,
+            "df-dl-mN-per-cm": 1.231
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 2.06,
+            "b-mm": 12.17,
+            "cd-z": 1.023,
+            "df-dl-mN-per-cm": 0.323
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      }
+    ],
+    "optimal-params": {
+      "arm-root-w-mm": 11.4,
+      "arm-tip-w-mm": 8.0,
+      "arm-root-h-mm": 11.4,
+      "arm-tip-h-mm": 9.2,
+      "crown-shoulder-ratio": 0.44,
+      "lower-bevel-mm": 0.8,
+      "dorsal-tail-cone-mm": 9.0,
+      "dorsal-tail-scale": 0.45
+    },
+    "optimal-metrics": {
+      "airframe-mass-g": 50.36,
+      "frame-mass-g": 34.55,
+      "deck-mass-g": 13.26,
+      "auw-g": 136.86,
+      "tip-deflection-1N-mm": 0.0901,
+      "min-arm-bed-flat-mm": 4.37,
+      "hover-download-mN": 25.5,
+      "hover-download-pct": 1.86,
+      "hover-power-aero-W": 8.878,
+      "fwd-cda-cm2": 14.48,
+      "fwd-drag-10ms-mN": 88.7,
+      "cruise-pitch-deg": 3.74,
+      "cruise-power-aero-W": 5.758,
+      "weighted-power-aero-W": 7.9421,
+      "est-18650-endurance-min": 31.21
+    }
+  },
+  "lw-pla": {
+    "variant": "lw-pla",
+    "material": "Inland Foaming LW-PLA (Active Foaming ~50% Flow)",
+    "stiffness-constraint-max-defl-mm": 0.095,
+    "history": [
+      {
+        "iteration": 0,
+        "stage": "Rev 2 Baseline",
+        "brep-evaluations": 1,
+        "params": {
+          "arm-root-w-mm": 15.6,
+          "arm-tip-w-mm": 12.4,
+          "arm-root-h-mm": 16.5,
+          "arm-tip-h-mm": 13.8,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 33.49,
+          "frame-mass-g": 23.19,
+          "deck-mass-g": 7.02,
+          "auw-g": 119.99,
+          "tip-deflection-1N-mm": 0.0815,
+          "min-arm-bed-flat-mm": 7.53,
+          "hover-download-mN": 34.81,
+          "hover-download-pct": 2.87,
+          "hover-power-aero-W": 7.402,
+          "fwd-cda-cm2": 16.94,
+          "fwd-drag-10ms-mN": 103.76,
+          "cruise-pitch-deg": 4.96,
+          "cruise-power-aero-W": 4.916,
+          "weighted-power-aero-W": 6.6561,
+          "est-18650-endurance-min": 36.8
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 17.18,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 13.82,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 11.36,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.17,
+            "b-mm": 9.8,
+            "cd-z": 0.592,
+            "df-dl-mN-per-cm": 2.374
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.1,
+            "b-mm": 9.13,
+            "cd-z": 0.575,
+            "df-dl-mN-per-cm": 2.66
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.16,
+            "b-mm": 9.33,
+            "cd-z": 0.652,
+            "df-dl-mN-per-cm": 2.481
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.09,
+            "b-mm": 10.4,
+            "cd-z": 0.763,
+            "df-dl-mN-per-cm": 1.801
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 1.94,
+            "b-mm": 14.82,
+            "cd-z": 1.039,
+            "df-dl-mN-per-cm": 0.354
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 1,
+        "stage": "Planform Taper & Prop-Wash Width",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 14.4,
+          "arm-tip-w-mm": 10.6,
+          "arm-root-h-mm": 16.5,
+          "arm-tip-h-mm": 13.8,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 32.58,
+          "frame-mass-g": 22.28,
+          "deck-mass-g": 7.02,
+          "auw-g": 119.08,
+          "tip-deflection-1N-mm": 0.0916,
+          "min-arm-bed-flat-mm": 6.28,
+          "hover-download-mN": 29.52,
+          "hover-download-pct": 2.46,
+          "hover-power-aero-W": 7.272,
+          "fwd-cda-cm2": 19.68,
+          "fwd-drag-10ms-mN": 120.54,
+          "cruise-pitch-deg": 5.81,
+          "cruise-power-aero-W": 5.012,
+          "weighted-power-aero-W": 6.594,
+          "est-18650-endurance-min": 37.12
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 15.72,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.52,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 10.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.12,
+            "b-mm": 8.6,
+            "cd-z": 0.628,
+            "df-dl-mN-per-cm": 2.185
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.05,
+            "b-mm": 7.88,
+            "cd-z": 0.542,
+            "df-dl-mN-per-cm": 2.14
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.11,
+            "b-mm": 7.96,
+            "cd-z": 0.652,
+            "df-dl-mN-per-cm": 2.091
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.05,
+            "b-mm": 8.85,
+            "cd-z": 0.722,
+            "df-dl-mN-per-cm": 1.433
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 1.93,
+            "b-mm": 14.82,
+            "cd-z": 1.04,
+            "df-dl-mN-per-cm": 0.35
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 2,
+        "stage": "Ogive Crown & Lower Wake Bevel",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 14.4,
+          "arm-tip-w-mm": 10.6,
+          "arm-root-h-mm": 16.5,
+          "arm-tip-h-mm": 13.8,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 32.58,
+          "frame-mass-g": 22.28,
+          "deck-mass-g": 7.02,
+          "auw-g": 119.08,
+          "tip-deflection-1N-mm": 0.0916,
+          "min-arm-bed-flat-mm": 6.28,
+          "hover-download-mN": 29.52,
+          "hover-download-pct": 2.46,
+          "hover-power-aero-W": 7.272,
+          "fwd-cda-cm2": 19.68,
+          "fwd-drag-10ms-mN": 120.54,
+          "cruise-pitch-deg": 5.81,
+          "cruise-power-aero-W": 5.012,
+          "weighted-power-aero-W": 6.594,
+          "est-18650-endurance-min": 37.12
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 15.72,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.52,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 10.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.12,
+            "b-mm": 8.6,
+            "cd-z": 0.628,
+            "df-dl-mN-per-cm": 2.185
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.05,
+            "b-mm": 7.88,
+            "cd-z": 0.542,
+            "df-dl-mN-per-cm": 2.14
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.11,
+            "b-mm": 7.96,
+            "cd-z": 0.652,
+            "df-dl-mN-per-cm": 2.091
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.05,
+            "b-mm": 8.85,
+            "cd-z": 0.722,
+            "df-dl-mN-per-cm": 1.433
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 1.93,
+            "b-mm": 14.82,
+            "cd-z": 1.04,
+            "df-dl-mN-per-cm": 0.35
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 3,
+        "stage": "Stiffness-Constrained Depth Taper",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 14.4,
+          "arm-tip-w-mm": 10.6,
+          "arm-root-h-mm": 17.1,
+          "arm-tip-h-mm": 12.6,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 32.73,
+          "frame-mass-g": 22.43,
+          "deck-mass-g": 7.02,
+          "auw-g": 119.23,
+          "tip-deflection-1N-mm": 0.0939,
+          "min-arm-bed-flat-mm": 6.28,
+          "hover-download-mN": 29.94,
+          "hover-download-pct": 2.5,
+          "hover-power-aero-W": 7.289,
+          "fwd-cda-cm2": 18.72,
+          "fwd-drag-10ms-mN": 114.63,
+          "cruise-pitch-deg": 5.52,
+          "cruise-power-aero-W": 4.963,
+          "weighted-power-aero-W": 6.5912,
+          "est-18650-endurance-min": 37.14
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 15.72,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.52,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 10.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.13,
+            "b-mm": 8.6,
+            "cd-z": 0.633,
+            "df-dl-mN-per-cm": 2.204
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.05,
+            "b-mm": 7.88,
+            "cd-z": 0.548,
+            "df-dl-mN-per-cm": 2.169
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.12,
+            "b-mm": 7.96,
+            "cd-z": 0.663,
+            "df-dl-mN-per-cm": 2.13
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.06,
+            "b-mm": 8.85,
+            "cd-z": 0.736,
+            "df-dl-mN-per-cm": 1.465
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 1.93,
+            "b-mm": 14.82,
+            "cd-z": 1.039,
+            "df-dl-mN-per-cm": 0.351
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      },
+      {
+        "iteration": 4,
+        "stage": "Dorsal Boat-Tail Wake Recovery",
+        "brep-evaluations": 3,
+        "params": {
+          "arm-root-w-mm": 14.4,
+          "arm-tip-w-mm": 10.6,
+          "arm-root-h-mm": 17.1,
+          "arm-tip-h-mm": 12.6,
+          "crown-shoulder-ratio": 0.44,
+          "lower-bevel-mm": 0.8,
+          "dorsal-tail-cone-mm": 9.0,
+          "dorsal-tail-scale": 0.45
+        },
+        "metrics": {
+          "airframe-mass-g": 32.73,
+          "frame-mass-g": 22.43,
+          "deck-mass-g": 7.02,
+          "auw-g": 119.23,
+          "tip-deflection-1N-mm": 0.0939,
+          "min-arm-bed-flat-mm": 6.28,
+          "hover-download-mN": 29.94,
+          "hover-download-pct": 2.5,
+          "hover-power-aero-W": 7.289,
+          "fwd-cda-cm2": 18.72,
+          "fwd-drag-10ms-mN": 114.63,
+          "cruise-pitch-deg": 5.52,
+          "cruise-power-aero-W": 4.963,
+          "weighted-power-aero-W": 6.5912,
+          "est-18650-endurance-min": 37.14
+        },
+        "spanwise-profile": [
+          {
+            "u-mm": 28.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 15.72,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 37.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 12.52,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 46.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 10.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          },
+          {
+            "u-mm": 55.0,
+            "v-wash-ms": 8.13,
+            "b-mm": 8.6,
+            "cd-z": 0.633,
+            "df-dl-mN-per-cm": 2.204
+          },
+          {
+            "u-mm": 64.0,
+            "v-wash-ms": 9.05,
+            "b-mm": 7.88,
+            "cd-z": 0.548,
+            "df-dl-mN-per-cm": 2.169
+          },
+          {
+            "u-mm": 73.0,
+            "v-wash-ms": 8.12,
+            "b-mm": 7.96,
+            "cd-z": 0.663,
+            "df-dl-mN-per-cm": 2.13
+          },
+          {
+            "u-mm": 82.0,
+            "v-wash-ms": 6.06,
+            "b-mm": 8.85,
+            "cd-z": 0.736,
+            "df-dl-mN-per-cm": 1.465
+          },
+          {
+            "u-mm": 91.0,
+            "v-wash-ms": 1.93,
+            "b-mm": 14.82,
+            "cd-z": 1.039,
+            "df-dl-mN-per-cm": 0.351
+          },
+          {
+            "u-mm": 100.0,
+            "v-wash-ms": 0.0,
+            "b-mm": 24.15,
+            "cd-z": 0.0,
+            "df-dl-mN-per-cm": 0.0
+          }
+        ]
+      }
+    ],
+    "optimal-params": {
+      "arm-root-w-mm": 14.4,
+      "arm-tip-w-mm": 10.6,
+      "arm-root-h-mm": 17.1,
+      "arm-tip-h-mm": 12.6,
+      "crown-shoulder-ratio": 0.44,
+      "lower-bevel-mm": 0.8,
+      "dorsal-tail-cone-mm": 9.0,
+      "dorsal-tail-scale": 0.45
+    },
+    "optimal-metrics": {
+      "airframe-mass-g": 32.73,
+      "frame-mass-g": 22.43,
+      "deck-mass-g": 7.02,
+      "auw-g": 119.23,
+      "tip-deflection-1N-mm": 0.0939,
+      "min-arm-bed-flat-mm": 6.28,
+      "hover-download-mN": 29.94,
+      "hover-download-pct": 2.5,
+      "hover-power-aero-W": 7.289,
+      "fwd-cda-cm2": 18.72,
+      "fwd-drag-10ms-mN": 114.63,
+      "cruise-pitch-deg": 5.52,
+      "cruise-power-aero-W": 4.963,
+      "weighted-power-aero-W": 6.5912,
+      "est-18650-endurance-min": 37.14
+    }
+  }
+}

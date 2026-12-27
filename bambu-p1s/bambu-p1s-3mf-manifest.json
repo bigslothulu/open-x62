@@ -1,0 +1,120 @@
+[
+  {
+    "file": "open-x62-asa-cf08-p1s.3mf",
+    "size-kb": 2118.5,
+    "objects-count": 12,
+    "total-triangles": 178500,
+    "plate-bbox-mm": [
+      3.72,
+      23.71,
+      252.28,
+      232.29
+    ],
+    "filament-settings-id": [
+      "Polymaker Fiberon ASA-CF08 @Open-X62 P1S 0.4"
+    ],
+    "nozzle-temp-c": [
+      "275",
+      "275"
+    ],
+    "bed-temp-c": [
+      "100"
+    ],
+    "flow-ratio": [
+      "0.96",
+      "0.96"
+    ],
+    "layer-height-mm": "0.16",
+    "wall-loops": "3",
+    "infill": "7% gyroid"
+  },
+  {
+    "file": "open-x62-lw-pla-p1s.3mf",
+    "size-kb": 2120.0,
+    "objects-count": 12,
+    "total-triangles": 178500,
+    "plate-bbox-mm": [
+      3.72,
+      23.71,
+      252.28,
+      232.29
+    ],
+    "filament-settings-id": [
+      "Inland LW-PLA Active Foaming 245C (0.54 Flow) @Open-X62 P1S",
+      "Inland LW-PLA Unfoamed Snaps 202C (0.98 Flow) @Open-X62 P1S"
+    ],
+    "nozzle-temp-c": [
+      "245",
+      "202"
+    ],
+    "bed-temp-c": [
+      "60",
+      "55"
+    ],
+    "flow-ratio": [
+      "0.54",
+      "0.98"
+    ],
+    "layer-height-mm": "0.2",
+    "wall-loops": "3",
+    "infill": "8% gyroid"
+  },
+  {
+    "file": "open-x62-lw-pla-unfoamed-snaps-p1s.3mf",
+    "size-kb": 317.6,
+    "objects-count": 10,
+    "total-triangles": 26144,
+    "plate-bbox-mm": [
+      11.33,
+      55.06,
+      244.67,
+      200.94
+    ],
+    "filament-settings-id": [
+      "Inland LW-PLA Unfoamed Crisp Snaps 202C (0.98 Flow) @Open-X62 P1S"
+    ],
+    "nozzle-temp-c": [
+      "202",
+      "202"
+    ],
+    "bed-temp-c": [
+      "55"
+    ],
+    "flow-ratio": [
+      "0.98",
+      "0.98"
+    ],
+    "layer-height-mm": "0.16",
+    "wall-loops": "3",
+    "infill": "15% gyroid"
+  },
+  {
+    "file": "open-x62-pla-pro-p1s.3mf",
+    "size-kb": 2115.4,
+    "objects-count": 12,
+    "total-triangles": 178500,
+    "plate-bbox-mm": [
+      3.72,
+      23.71,
+      252.28,
+      232.29
+    ],
+    "filament-settings-id": [
+      "Inland PLA Pro (PLA+) @Open-X62 P1S 0.4"
+    ],
+    "nozzle-temp-c": [
+      "215",
+      "215"
+    ],
+    "bed-temp-c": [
+      "55"
+    ],
+    "flow-ratio": [
+      "0.98",
+      "0.98"
+    ],
+    "layer-height-mm": "0.16",
+    "wall-loops": "3",
+    "infill": "8% gyroid"
+  }
+]

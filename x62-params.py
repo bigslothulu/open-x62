@@ -210,6 +210,10 @@ class DonorHardwareConfig:
         )
 
     @property
+    def prop_radius_from_cg_mm(self) -> float:
+        return 0.5 * self.wheelbase_diag_mm
+
+    @property
     def arm_specs(self) -> tuple[ArmSpec, ...]:
         """Ordered (FL, RL, RR, FR) where +X = Forward, +Y = Port/Left, -Y = Starboard/Right."""
         return (

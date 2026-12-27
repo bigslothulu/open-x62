@@ -123,9 +123,8 @@ def _export_watertight_stl(
         for a, b in ((v0, v1), (v1, v2), (v2, v0)):
             k = (a, b) if a < b else (b, a)
             ec[k] += 1
-    if deg > 0:
-        header = data[:80]
-        out_path.write_bytes(header + struct.pack("<I", len(valid_chunks)) + b"".join(valid_chunks))
+    header = f"open-x62 watertight binary mesh ({out_path.name})".encode("ascii")[:80].ljust(80, b" ")
+    out_path.write_bytes(header + struct.pack("<I", len(valid_chunks)) + b"".join(valid_chunks))
     open_edges = sum(1 for c in ec.values() if c == 1)
     non_manifold = sum(1 for c in ec.values() if c > 2)
     assert open_edges == 0 and non_manifold == 0, (
@@ -1490,17 +1489,26 @@ def build_custom_battery_dorsal_deck(
     assembled_pose: bool = True,
     cg_x_offset_mm: float | None = None,
 ) -> Solid:
-    """Parametric universal 4-bolt dorsal battery cradle (locked default: single 1S 18650)."""
+    """Parametric tool-free snap-fit dorsal battery cradle (supports 1x and 2x side-by-side Li-ion cells).
+
+    Shares the unified Rev 14 4-cleat Gothic-arch dovetail rails, X=+18.44 mm front stop abutment,
+    compliant 1.22 x 15.5 mm rear XY spring latches, R=2.40 mm outer corner fillets, R=0.65 mm 360-deg
+    rounded top rim, and filleted skeletonized U-saddle window across all cell sizes.
+    For 2-cell side-by-side packs (outer_half_w > 14.40 mm), elevates the upper dual-cell cradle above
+    a support-free 45-deg-flared central spine so the wide cradle clears the frame's 4.20 mm tall front
+    stop buttresses and leaves both rear XY spring latches 100% free to flex.
+    """
     assert n_cells_side_by_side in (1, 2), "Supports 1 or 2 cells side-by-side"
     z0 = _arm_z_deck(hw, prof) if assembled_pose else 0.0
-    base_t = prof.dorsal_deck_base_mm  # 1.30 mm slimmed baseplate (#5)
-    c_wall = 1.75 if n_cells_side_by_side == 1 else max(prof.dorsal_deck_wall_mm, 2.05)
+    base_t = prof.dorsal_deck_base_mm  # 1.30 mm slimmed baseplate
+    c_wall = 1.75 if n_cells_side_by_side == 1 else max(prof.dorsal_deck_wall_mm, 1.95)
     bore_dia = cell_dia_mm + 0.35
     cell_r = bore_dia * 0.5
     bay_len = cell_len_mm + 4.0
     bh_t = 4.00  # Keeps exact 1.25 mm solid walls on BOTH sides of 1.50 mm contact slot!
     total_len = bay_len + 2.0 * bh_t
-    x_cg = hw.cell_cg_x_offset_mm if cg_x_offset_mm is None else cg_x_offset_mm
+    default_cg_x = -8.5 if cell_len_mm > 67.0 else hw.cell_cg_x_offset_mm
+    x_cg = default_cg_x if cg_x_offset_mm is None else cg_x_offset_mm
     x_rear = x_cg - total_len * 0.5
     x_front = x_cg + total_len * 0.5
 
@@ -1512,34 +1520,29 @@ def build_custom_battery_dorsal_deck(
     )
     outer_half_w = (cell_r + c_wall) if n_cells_side_by_side == 1 else (2.0 * cell_r + sep_wall * 0.5 + c_wall)
 
-    z_cell_c = z0 + base_t + cell_r
-    snap_open_w = bore_dia * 0.89
-    dy_clip = math.sqrt(max(0.4, cell_r**2 - (snap_open_w * 0.5) ** 2))
-    z_clip_top = z_cell_c + dy_clip + 1.25
-
-    spandrel_taper = min(3.0, outer_half_w * 0.30)
-    top_bevel = 0.55
-
-    def _saddle_yz_pts(scale_w: float = 1.0, z_top: float = z_clip_top) -> list[tuple[float, float]]:
-        ow = outer_half_w * scale_w
-        st = min(spandrel_taper * scale_w, ow * 0.42)
-        tb = min(top_bevel * scale_w, ow * 0.22)
-        z_mid_lo = min(z0 + st, z_top - tb - 0.4)
-        return [
-            (-ow + st, z0),
-            (ow - st, z0),
-            (ow, z_mid_lo),
-            (ow, z_top - tb),
-            (ow - tb, z_top),
-            (-ow + tb, z_top),
-            (-ow, z_top - tb),
-            (-ow, z_mid_lo),
-        ]
-
     cleat_y = 18.70
     rail_in_y = 15.20
     rail_out_y = 22.15
     rail_h = 5.35  # Keeps >= 1.22 mm solid cap over 4.13 mm Gothic dovetail arch (passes 1.20 mm FDM wall check!)
+
+    is_wide_2cell = outer_half_w > 14.40
+    ped_half_w = 14.35  # Clears frame's |Y|=14.90 mm front stop buttresses by 0.55 mm/side!
+    if is_wide_2cell:
+        z_ped = rail_h  # 5.35 mm (> 4.20 mm front buttresses & > 2.85 mm rear catch blocks!)
+        # Exact 45-deg tangent wall-thickness bound guaranteeing >= 1.80 mm solid wall around outer cell bores:
+        z_floor_2x = max(
+            z_ped + base_t,
+            math.sqrt(2.0) * (cell_r + 1.80) - (ped_half_w - z_ped - sep_wall * 0.5),
+        )
+        z_cradle_base = z0 + (z_floor_2x - base_t)
+    else:
+        z_ped = 0.0
+        z_cradle_base = z0
+
+    z_cell_c = z_cradle_base + base_t + cell_r
+    snap_open_w = bore_dia * 0.89
+    dy_clip = math.sqrt(max(0.4, cell_r**2 - (snap_open_w * 0.5) ** 2))
+    z_clip_top = z_cell_c + dy_clip + 1.25
 
     with BuildPart() as bp:
         # Cutaway front & rear mounting wing plates ONLY at front cleat (+8.8..+18.44) and rear cleat/latch (-19.20..-4.80)!
@@ -1611,22 +1614,60 @@ def build_custom_battery_dorsal_deck(
                 )
             extrude(amount=2.65)
 
-        # Smoothly filleted end-to-end 18650 cradle: R=2.40 mm vertical outer corners, 45-deg bottom Y-spandrel,
-        # and smooth 3-station R=0.65 mm rounded 360-deg top rim (leaves full bulkhead wall outside contact slots!).
+        # Smoothly filleted end-to-end cell cradle: R=2.40 mm vertical outer corners, 45-deg self-supporting bottom
+        # spandrel (or 45-deg pedestal flare on wide 2-cell packs), and smooth 3-station R=0.65 mm 360-deg top rim!
         r_cradle_xy = min(2.40, outer_half_w * 0.25)
-        st_y = min(2.00, outer_half_w * 0.20)
         r_top_d = 0.65
-        with BuildSketch(Plane.XY.offset(z0)):
-            with Locations((x_cg, 0.0)):
-                RectangleRounded(total_len, 2.0 * (outer_half_w - st_y), radius=max(0.8, r_cradle_xy - st_y * 0.4))
-        with BuildSketch(Plane.XY.offset(z0 + st_y)):
-            with Locations((x_cg, 0.0)):
-                RectangleRounded(total_len, 2.0 * outer_half_w, radius=r_cradle_xy)
-        loft()
-        with Locations((x_cg, 0.0, z0 + st_y)):
-            with BuildSketch(Plane.XY):
-                RectangleRounded(total_len, 2.0 * outer_half_w, radius=r_cradle_xy)
-            extrude(amount=(z_clip_top - r_top_d) - (z0 + st_y))
+        if is_wide_2cell:
+            # 1) Lower spine pedestal (|Y| <= 14.35 mm, Z = z0 .. z0 + 5.35 mm) passing cleanly between |Y|=14.90 front stops
+            st_ped = 1.20
+            r_ped_xy = 2.00
+            # Ensure lower spine also reaches X=+18.44 front wing even on compact 34.2 mm 16340 packs
+            spine_x_lo = min(x_rear, -19.20)
+            spine_x_hi = max(x_front, 18.44)
+            if spine_x_hi > x_front + 0.05 or spine_x_lo < x_rear - 0.05:
+                with Locations((0.5 * (spine_x_lo + spine_x_hi), 0.0, z0)):
+                    with BuildSketch(Plane.XY):
+                        RectangleRounded(spine_x_hi - spine_x_lo, 2.0 * (ped_half_w - st_ped), radius=1.4)
+                    extrude(amount=z_ped)
+            with BuildSketch(Plane.XY.offset(z0)):
+                with Locations((x_cg, 0.0)):
+                    RectangleRounded(total_len, 2.0 * (ped_half_w - st_ped), radius=r_ped_xy - 0.5)
+            with BuildSketch(Plane.XY.offset(z0 + st_ped)):
+                with Locations((x_cg, 0.0)):
+                    RectangleRounded(total_len, 2.0 * ped_half_w, radius=r_ped_xy)
+            loft()
+            with Locations((x_cg, 0.0, z0 + st_ped)):
+                with BuildSketch(Plane.XY):
+                    RectangleRounded(total_len, 2.0 * ped_half_w, radius=r_ped_xy)
+                extrude(amount=z_ped - st_ped)
+            # 2) Exact 45-deg self-supporting outward flare (Z = z0 + z_ped .. z_flare_hi) to full 2-cell width!
+            dz_flare = outer_half_w - ped_half_w
+            z_flare_hi = z0 + z_ped + dz_flare
+            with BuildSketch(Plane.XY.offset(z0 + z_ped)):
+                with Locations((x_cg, 0.0)):
+                    RectangleRounded(total_len, 2.0 * ped_half_w, radius=r_ped_xy)
+            with BuildSketch(Plane.XY.offset(z_flare_hi)):
+                with Locations((x_cg, 0.0)):
+                    RectangleRounded(total_len, 2.0 * outer_half_w, radius=r_cradle_xy)
+            loft()
+            z_straight_lo = z_flare_hi
+        else:
+            st_y = min(2.00, outer_half_w * 0.20)
+            with BuildSketch(Plane.XY.offset(z0)):
+                with Locations((x_cg, 0.0)):
+                    RectangleRounded(total_len, 2.0 * (outer_half_w - st_y), radius=max(0.8, r_cradle_xy - st_y * 0.4))
+            with BuildSketch(Plane.XY.offset(z0 + st_y)):
+                with Locations((x_cg, 0.0)):
+                    RectangleRounded(total_len, 2.0 * outer_half_w, radius=r_cradle_xy)
+            loft()
+            z_straight_lo = z0 + st_y
+
+        if (z_clip_top - r_top_d) > z_straight_lo + 0.02:
+            with Locations((x_cg, 0.0, z_straight_lo)):
+                with BuildSketch(Plane.XY):
+                    RectangleRounded(total_len, 2.0 * outer_half_w, radius=r_cradle_xy)
+                extrude(amount=(z_clip_top - r_top_d) - z_straight_lo)
         with BuildSketch(Plane.XY.offset(z_clip_top - r_top_d)):
             with Locations((x_cg, 0.0)):
                 RectangleRounded(total_len, 2.0 * outer_half_w, radius=r_cradle_xy)
@@ -1652,10 +1693,10 @@ def build_custom_battery_dorsal_deck(
                 sign = -1.0 if bx_inner < x_cg else 1.0
                 slot_x_mid = bx_inner + sign * (hw.contact_slot_t_mm * 0.5 + 1.25)
                 contact_w = min(hw.contact_slot_w_mm, bore_dia * 0.72)
-                with Locations((slot_x_mid, yc, z0 + base_t + 1.5)):
+                with Locations((slot_x_mid, yc, z_cradle_base + base_t + 1.5)):
                     with BuildSketch(Plane.XY):
                         Rectangle(hw.contact_slot_t_mm, contact_w)
-                    extrude(amount=z_clip_top - z0 + 4.0)
+                    extrude(amount=z_clip_top - z_cradle_base + 4.0)
                 with Locations((bx_inner - 1.5, yc, z_cell_c)):
                     with BuildSketch(Plane.YZ):
                         Rectangle(min(7.0, bore_dia * 0.5), min(8.0, bore_dia * 0.55))
@@ -1663,33 +1704,58 @@ def build_custom_battery_dorsal_deck(
                 with Locations((slot_x_mid, yc, z0 - 1.0)):
                     with BuildSketch(Plane.XY):
                         Rectangle(2.6, 4.2)
-                    extrude(amount=base_t + 4.0)
+                    extrude(amount=(z_cradle_base - z0) + base_t + 4.0)
 
-            if bay_len > 28.0:
-                # Twin bottom spine weight-relief slots (preserving 8.0 mm central cross-tie bridge at x_cg!)
+            if bay_len > 28.0 and not is_wide_2cell:
+                # Twin bottom spine weight-relief slots on 1-cell decks (preserving 8.0 mm central cross-tie bridge at x_cg!)
+                slot_len_1x = min(22.0, bay_len * 0.34)
+                slot_dx_1x = min(15.0, bay_len * 0.23)
                 for sx_slot in (-1.0, 1.0):
-                    with Locations((x_cg + sx_slot * 15.0, yc, z0 - 1.0)):
+                    with Locations((x_cg + sx_slot * slot_dx_1x, yc, z0 - 1.0)):
                         with BuildSketch(Plane.XY):
-                            SlotOverall(22.0, min(9.6, bore_dia * 0.52))
+                            SlotOverall(slot_len_1x, min(9.6, bore_dia * 0.52))
                         extrude(amount=base_t + 3.0)
+
+        if is_wide_2cell:
+            # Support-free 45-deg Gothic-arch central pedestal lightening pockets on 2-cell decks (zero bridging!)
+            pock_half_len = 0.5 * (bay_len - 10.0)
+            if pock_half_len >= 8.0:
+                for sx_p in (-1.0, 1.0):
+                    px_lo = (x_cg + 3.0) if sx_p > 0 else (x_cg - 3.0 - (pock_half_len - 3.0))
+                    plen = pock_half_len - 3.0
+                    if plen >= 6.0:
+                        with BuildSketch(Plane.YZ.offset(px_lo)):
+                            Polygon(
+                                (-7.40, z0 - 0.5),
+                                (+7.40, z0 - 0.5),
+                                (+7.40, z0 + 0.60),
+                                (+3.00, z0 + 5.00),
+                                (-3.00, z0 + 5.00),
+                                (-7.40, z0 + 0.60),
+                                align=None,
+                            )
+                        extrude(amount=plen)
 
         # Skeletonized open-top 45-deg-ramped middle U-saddle window w/ smooth R=2.0 mm filleted lower corners!
         if bay_len > 50.0:
-            z_skel_floor = z0 + 5.20
+            z_skel_floor = z_cradle_base + 5.20
             dz_skel = (z_clip_top + 1.0) - z_skel_floor
-            with BuildSketch(Plane.XZ) as skel_sk:
-                Polygon(
-                    (x_cg - 19.5, z_clip_top + 1.0),
-                    (x_cg - 19.5 + dz_skel, z_skel_floor),
-                    (x_cg + 19.5 - dz_skel, z_skel_floor),
-                    (x_cg + 19.5, z_clip_top + 1.0),
-                    align=None,
-                )
-                fillet(skel_sk.vertices().sort_by(Axis.Y)[:2], radius=2.0)
-            extrude(amount=outer_half_w + 1.2, both=True)
+            skel_half_top = max(19.5, dz_skel + 4.5)
+            skel_half_top = min(skel_half_top, bay_len * 0.5 - 5.5)
+            if skel_half_top - dz_skel >= 3.2:
+                with BuildSketch(Plane.XZ) as skel_sk:
+                    Polygon(
+                        (x_cg - skel_half_top, z_clip_top + 1.0),
+                        (x_cg - skel_half_top + dz_skel, z_skel_floor),
+                        (x_cg + skel_half_top - dz_skel, z_skel_floor),
+                        (x_cg + skel_half_top, z_clip_top + 1.0),
+                        align=None,
+                    )
+                    fillet(skel_sk.vertices().sort_by(Axis.Y)[:2], radius=2.0)
+                extrude(amount=outer_half_w + 1.2, both=True)
 
-        # 2x Rear wing relief slots (middle skirt already completely cut away!)
-        if n_cells_side_by_side == 1:
+        # 2x Rear wing relief slots on slim 1-cell decks where wing gap >= 3.8 mm (middle skirt already cut away!)
+        if n_cells_side_by_side == 1 and (rail_in_y - outer_half_w) >= 3.80:
             for sy_w in (-1.0, 1.0):
                 with Locations((-12.0, sy_w * 12.60, z0 - 1.0)):
                     with BuildSketch(Plane.XY):
@@ -2485,6 +2551,31 @@ def generate_unified_x62_package(
     centered_cmp = Compound(children=[s for _, s in centered_named_parts])
     _export_watertight_stl(centered_cmp, stl_dir / "open-x62-full-plate-p1s.stl", tolerance=0.015)
     metrics["full_plate_p1s_bbox_mm"] = [round(fp_x, 2), round(fp_y, 2), round(fp_bb.max.Z - fp_bb.min.Z, 2)]
+
+    # Export all 7 alternate/study snap-fit battery decks (stl/battery-decks/open-x62-deck-*.stl) with the newest design!
+    deck_stl_dir = stl_dir / "battery-decks"
+    deck_stl_dir.mkdir(parents=True, exist_ok=True)
+    battery_deck_specs = (
+        ("open-x62-deck-1x-14x50.stl", 14.5, 50.5, 1, None),
+        ("open-x62-deck-1x-18x65.stl", 18.5, 65.2, 1, None),
+        ("open-x62-deck-1x-21x70.stl", 21.3, 70.2, 1, -8.5),
+        ("open-x62-deck-1x-22x65.stl", 22.5, 65.2, 1, None),
+        ("open-x62-deck-2x-14x50.stl", 14.5, 50.5, 2, None),
+        ("open-x62-deck-2x-16x34.stl", 16.5, 34.2, 2, None),
+        ("open-x62-deck-2x-18x65.stl", 18.5, 65.2, 2, None),
+    )
+    for b_fname, b_dia, b_len, b_n, b_cgx in battery_deck_specs:
+        b_asm = build_custom_battery_dorsal_deck(
+            hw, prof, cell_dia_mm=b_dia, cell_len_mm=b_len, n_cells_side_by_side=b_n, assembled_pose=True, cg_x_offset_mm=b_cgx
+        )
+        isec_bf = b_asm & frame
+        assert isec_bf is None or isec_bf.volume < 1e-3, (
+            f"Battery deck {b_fname} collides with unibody frame! vol={0.0 if isec_bf is None else isec_bf.volume:.4f}"
+        )
+        b_flat = build_custom_battery_dorsal_deck(
+            hw, prof, cell_dia_mm=b_dia, cell_len_mm=b_len, n_cells_side_by_side=b_n, assembled_pose=False, cg_x_offset_mm=b_cgx
+        )
+        _export_watertight_stl(b_flat, deck_stl_dir / b_fname, tolerance=0.015, angular_tolerance=0.1)
 
     v_frame_cm3 = frame.volume / 1000.0
     v_deck_cm3 = deck_asm.volume / 1000.0

@@ -59,6 +59,8 @@ CRUISE_SPEED_MS = 10.0          # 10 m/s (36 km/h) forward cruise evaluation poi
 def _slice_arm_station_metrics(arm_solid, u_mm: float, compute_inertia: bool = True) -> dict[str, float]:
     """Slice OpenCASCADE single-arm B-Rep (already along +X!) at X = u_mm."""
     sec = arm_solid.intersect(Plane.YZ.offset(u_mm))
+    if sec is None:
+        return {"valid": 0.0}
     faces = sec.faces()
     if not faces:
         return {"valid": 0.0}
@@ -163,8 +165,8 @@ def evaluate_design_brep(
             raise RuntimeError("Invalid single-arm B-Rep")
         arm_solid = arm_solids[-1]
 
-        du_mm = 9.0
-        u_stations = [28.0 + i * du_mm for i in range(9)]  # 28.0 .. 100.0 mm (9 spanwise stations)
+        du_mm = 8.5
+        u_stations = [12.0 + i * du_mm for i in range(9)]  # 12.0 .. 80.0 mm along local H-trapezoid arm span
         arm_stations: list[dict[str, float]] = []
         for u_mm in u_stations:
             in_beam = 28.0 <= u_mm <= 84.0
@@ -214,7 +216,7 @@ def evaluate_design_brep(
     arm_stations = cached_arm_data["arm_stations"]
 
     # 3. Exact Non-Prismatic Tapered Beam Tip Deflection (Virtual Work Integral at F = 1.0 N)
-    u_prop = hw.prop_radius_from_cg_mm
+    u_prop = hw.arm_specs[0].span_mm
     e_mpa = prof.youngs_modulus_mpa
     delta_tip_mm = 0.0
     for st in arm_stations:

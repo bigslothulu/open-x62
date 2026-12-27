@@ -60,13 +60,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from build123d import Plane, SortBy, export_stl
+from build123d import Plane, SortBy, export_stl, import_step
 
 _params_mod = _load_local_mod("x62-params", "x62-params.py")
 _cad_mod = _load_local_mod("x62-cad-core", "x62-cad-core.py")
 _aero_mod = _load_local_mod("x62-aero-sim", "x62-aero-sim.py")
 ASA_CF08_PROFILE = _params_mod.ASA_CF08_PROFILE
 DONOR_HW = _params_mod.DONOR_HW
+_export_watertight_stl = _cad_mod._export_watertight_stl
 _build_single_arm_and_pod = _cad_mod._build_single_arm_and_pod
 build_custom_battery_dorsal_deck = _cad_mod.build_custom_battery_dorsal_deck
 build_gear_cap = _cad_mod.build_gear_cap
@@ -348,26 +349,32 @@ def main():
     deck_stl_dir = ROOT / "stl" / "battery-decks"
     deck_stl_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Measure baseline Rev 4 ASA-CF08 unibody frame & single-arm stations ONCE
-    frame = build_unibody_frame(DONOR_HW, ASA_CF08_PROFILE)
-    cap = build_gear_cap(DONOR_HW, ASA_CF08_PROFILE)
+    # 1. Measure unified Open-X62 unibody frame & single-arm stations ONCE
+    step_asm_path = ROOT / "open-x62-assembly.step"
+    if step_asm_path.exists():
+        _asm_solids = list(import_step(str(step_asm_path)).solids())
+        frame = _asm_solids[0]
+        cap = _asm_solids[2]
+    else:
+        frame = build_unibody_frame(DONOR_HW, ASA_CF08_PROFILE)
+        cap = build_gear_cap(DONOR_HW, ASA_CF08_PROFILE)
     m_frame_g = (frame.volume / 1000.0) * ASA_CF08_PROFILE.density_g_cm3
     m_caps_g = 4.0 * (cap.volume / 1000.0) * ASA_CF08_PROFILE.hardware_density_g_cm3
 
-    arm_add, arm_cut = _build_single_arm_and_pod(DONOR_HW, ASA_CF08_PROFILE)
+    arm_add, arm_cut = _build_single_arm_and_pod(DONOR_HW, ASA_CF08_PROFILE, DONOR_HW.arm_specs[0].span_mm)
     arm_solid = (arm_add - arm_cut).solids().sort_by(SortBy.VOLUME)[-1]
     hull_area_offset = max(2000.0, frame.area - 4.0 * arm_solid.area)
 
-    du_mm = 9.0
+    du_mm = 8.5
     du_m = du_mm / 1000.0
     arm_stations = [
-        _slice_arm_station_metrics(arm_solid, 28.0 + i * du_mm, compute_inertia=False)
+        _slice_arm_station_metrics(arm_solid, 12.0 + i * du_mm, compute_inertia=False)
         for i in range(9)
     ]
     arm_stations = [s for s in arm_stations if s["valid"] > 0.5]
 
     a_disc = math.pi * (PROP_RADIUS_M ** 2 - HUB_RADIUS_M ** 2)
-    u_prop = DONOR_HW.prop_radius_from_cg_mm
+    u_prop = DONOR_HW.arm_specs[0].span_mm
     prop_r_mm = DONOR_HW.max_prop_dia_mm * 0.5
 
     # Cache dorsal deck B-Reps by (cell_dia_mm, cell_len_mm, n_wide)
@@ -380,8 +387,8 @@ def main():
         d_key = (cand.cell_dia_mm, cand.cell_len_mm, n_wide)
 
         if d_key not in deck_cache:
-            # Shift longer 70.2 mm 21700 slightly further aft (-8.0 mm) so front clears 33mm gimbal!
-            cg_x = -8.0 if cand.cell_len_mm > 67.0 else DONOR_HW.cell_cg_x_offset_mm
+            # Shift longer 70.2 mm 21700 slightly further aft (-8.5 mm) so front clears 33.5mm bulkhead & gimbal!
+            cg_x = -8.5 if cand.cell_len_mm > 67.0 else DONOR_HW.cell_cg_x_offset_mm
             deck_asm = build_custom_battery_dorsal_deck(
                 DONOR_HW,
                 ASA_CF08_PROFILE,
@@ -401,7 +408,11 @@ def main():
                 cg_x_offset_mm=cg_x,
             )
             stl_name = f"open-x62-deck-{n_wide}x-{int(round(cand.cell_dia_mm))}x{int(round(cand.cell_len_mm))}.stl"
-            export_stl(deck_flat, str(deck_stl_dir / stl_name), tolerance=0.02, angular_tolerance=0.1)
+            _export_watertight_stl(deck_flat, deck_stl_dir / stl_name, tolerance=0.015, angular_tolerance=0.1)
+            stl_p = deck_stl_dir / stl_name
+            raw_stl = bytearray(stl_p.read_bytes())
+            raw_stl[:80] = f"open-x62 watertight binary mesh ({stl_name})".encode("ascii")[:80].ljust(80, b" ")
+            stl_p.write_bytes(bytes(raw_stl))
 
             bb_d = deck_asm.bounding_box()
             tail_f = deck_asm.intersect(Plane.YZ.offset(bb_d.min.X + 0.4)).faces()
@@ -580,8 +591,8 @@ def main():
     # Plot 4-Panel Engineering Trade Study Chart
     fig, axes = plt.subplots(2, 2, figsize=(15.5, 10.5), dpi=150)
     fig.suptitle(
-        "Relidol X62 ASA-CF08 Unibody (Rev 4, 33mm Gimbal) — 7-Battery x (1S2P vs 2S+Buck) Simulation\n"
-        "(OpenCASCADE B-Rep Pod Mass/Drag + Glauert BEMT + Hoerner 10 m/s + Time-Stepped Li-ion IR Sag)",
+        "Open-X62 Unified Snap-Fit Airframe (ASA-CF08) — 7-Battery x (1S2P vs 2S+Buck) Simulation\n"
+        "(OpenCASCADE B-Rep Snap-Fit Pod Mass/Drag + Glauert BEMT + Hoerner 10 m/s + Time-Stepped Li-ion IR Sag)",
         fontsize=12.5,
         fontweight="bold",
     )

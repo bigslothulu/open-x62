@@ -37,7 +37,7 @@ def _solid_to_indexed_mesh(
 ) -> tuple[list[tuple[float, float, float]], list[tuple[int, int, int]], tuple[float, float, float], tuple[float, float, float, float]]:
     """Tessellate a Build123d Solid cleanly (0 open edges), center vertices around local (cx, cy, cz), and return indexed mesh."""
     BRepTools.Clean_s(solid.wrapped)
-    mesh = BRepMesh_IncrementalMesh(solid.wrapped, tolerance, False, angular_tolerance, True)
+    mesh = BRepMesh_IncrementalMesh(solid.wrapped, tolerance, False, angular_tolerance, False)
     mesh.Perform()
 
     with tempfile.NamedTemporaryFile(suffix=".stl", delete=False) as tf:

@@ -1,9 +1,9 @@
 [
   {
     "file": "open-x62-asa-cf08-p1s.3mf",
-    "size-kb": 2118.5,
+    "size-kb": 2124.1,
     "objects-count": 12,
-    "total-triangles": 178500,
+    "total-triangles": 179044,
     "plate-bbox-mm": [
       3.72,
       23.71,
@@ -30,9 +30,9 @@
   },
   {
     "file": "open-x62-lw-pla-p1s.3mf",
-    "size-kb": 2120.0,
+    "size-kb": 2125.6,
     "objects-count": 12,
-    "total-triangles": 178500,
+    "total-triangles": 179044,
     "plate-bbox-mm": [
       3.72,
       23.71,
@@ -90,9 +90,9 @@
   },
   {
     "file": "open-x62-pla-pro-p1s.3mf",
-    "size-kb": 2115.4,
+    "size-kb": 2121.0,
     "objects-count": 12,
-    "total-triangles": 178500,
+    "total-triangles": 179044,
     "plate-bbox-mm": [
       3.72,
       23.71,

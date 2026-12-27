@@ -36,15 +36,21 @@
       18.06,
       4.67
     ],
-    "cam-pcb-shelf-z-mm": 2.35,
+    "cam-pcb-shelf-z-mm": 5.15,
     "fc-pcb-lxwxh-mm": [
       49.28,
       25.15,
       10.39
     ],
-    "fc-pcb-shelf-z-mm": 11.35,
+    "fc-pcb-shelf-z-mm": 11.5,
     "fc-pcb-locating-pins-count": 8,
-    "phantom-dual-pcbs-fit-verified": true
+    "phantom-dual-pcbs-fit-verified": true,
+    "cam-pcb-bottom-clearance-mm": 3.95,
+    "cam-pcb-ribbon-corridor-width-mm": 19.1,
+    "front-bulkhead-ribbon-window-mm": [
+      21.6,
+      13.2
+    ]
   },
   "gimbal-and-downward-cam-architecture": {
     "gimbal-clear-inner-gap-mm": 25.6,
@@ -109,12 +115,12 @@
     26.2
   ],
   "volumes-cm3": {
-    "unibody-frame": 47.636,
+    "unibody-frame": 47.551,
     "dorsal-18650-deck": 9.896,
     "pod-90deg-clamp-caps-x4": 3.171,
     "gimbal-retainer-caps-x2": 0.977,
     "landing-skids-x4": 1.408,
-    "total-kit-cm3": 63.089
+    "total-kit-cm3": 63.003
   },
   "filament-variants-on-unified-geometry": {
     "asa-cf08": {

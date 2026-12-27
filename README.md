@@ -61,7 +61,7 @@ Evaluated on the exact 12-solid OpenCASCADE B-Rep (`63.089 cm³` total solid vol
 ### Center-Snap + Anti-Spin Pegged Landing Feet & Spoked Pod Floors
 ![Center-Snap Pegged Landing Feet](./x62-rev13-center-snap-feet-preview.png)
 
-### Dual-PCB Avionics Bay, Integrated Belly-Cam Bezel & 3-Point XY Camera-Board Snaps
+### Dual-PCB Avionics Bay, `3.95 mm` Underside ZIF Clearance, Full-Width Ribbon Corridor & Symmetrical XY Leaf-Spring Snaps
 ![Avionics Bay & XY Board Snaps](./x62-rev13-bay-and-belly-cam-preview.png)
 
 ### Tapered Front Gimbal Fork (`.972"` Body, Stepped Port Trunnion & Starboard Rectangular Tang Slot)

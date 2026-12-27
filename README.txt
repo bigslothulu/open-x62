@@ -95,12 +95,15 @@ Arachne walls, Gyroid infill, brim, and support-free settings pre-embedded:
     pocket (X=-18.8 mm), .236" (6.00 mm) lens hole, 5.76 mm ribbon slot, and
     integrated continuous-fiber XY snap arms.
   * 2x Stacked Avionics Boards (37.9 x 66.0 x 20.6 mm Sealed Central Bay):
-      - Lower XR872AT Camera PCB (.711" x 1.102" x .040") at Z = 2.35 mm:
-        3-point mount clearing rear-starboard u.FL & SMD crystal + twin Port
-        continuous-fiber XY cantilever push-down snap arms.
+      - Lower XR872AT Camera PCB (.711" x 1.102" x .040") at Z = 5.15 mm:
+        3.95 mm (.156") flat bottom clearance over Z = 1.20 mm pocket for both
+        underside white ZIF connectors, 19.10 mm (> .711" full board width)
+        unobstructed front & rear ribbon corridors + 21.6 mm bulkhead window,
+        and symmetrical Port & Starboard 21.0 mm double-anchored XY leaf-spring
+        push-down snaps (zero tilting, clear of u.FL, crystal & soldered wires).
       - Upper 180-deg-rotated XQ-LS-X68RX FC PCB (.990" x 1.940" x .036") at
-        Z = 11.35 mm (+X = JST front, -X = ANT/LED rear): 8x .063" tapered
-        locating pegs + 4x edge snap clips + ~5-6 mm side wiring gutters.
+        Z = 11.50 mm (+X = JST front, -X = ANT/LED rear): 8x .063" tapered
+        locating pegs + 4x edge snap clips + ~5 mm side wiring gutters.
 
 
 5. REPOSITORY FILE STRUCTURE
@@ -139,12 +142,13 @@ Arachne walls, Gyroid infill, brim, and support-free settings pre-embedded:
   2. Motor & Gimbal Wiring: Fish the 4 motor wire pairs through the hollow
      single-cell arms into the central bay; pass front gimbal ribbon + servo
      wires through the front bulkhead aperture.
-  3. Lower Camera Board (XR872AT): Tuck Starboard ("GND") edge under the fixed
-     Starboard hood (leaving u.FL & SMD crystal clear), then press Port edge
-     down past the twin Port XY cantilever snap arms to Z = 2.35 mm.
+  3. Lower Camera Board (XR872AT): Connect front & rear ribbons underneath the
+     board, place the board level over the 4 corner guides, and press straight
+     down until both Port & Starboard 21 mm XY leaf-spring snaps click at
+     Z = 5.15 mm (3.95 mm clear underneath for the white ZIF connectors).
   4. Upper Flight Controller (XQ-LS-X68RX): Orient white JST FORWARD (+X) and
      ANT/LED AFT (-X). Align the 8x .063" holes over the 8 tapered pegs at
-     Z = 11.35 mm and press down past the 4 outward edge snap clips.
+     Z = 11.50 mm and press down past the 4 outward edge snap clips.
   5. 90-Deg Motor & Gearbox Pods (4x): Seat each .690" drum + .394" motor into
      its cradle, align the top cap's 3 holes over the 3x .044" stub pins, hook
      the front toe under the outer hood, and snap the rear pinch prongs shut.

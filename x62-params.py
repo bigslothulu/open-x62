@@ -115,13 +115,13 @@ class DonorHardwareConfig:
     fc_bay_rim_wid_mm: float = 34.6           # 45-deg self-supporting upper rim flange supporting Z=h_deck dovetails
     fc_deck_clear_h_mm: float = 20.60         # Raised +2.00 mm (h_deck = 22.00 mm) for generous inter-board wire room!
 
-    # Lower Camera Board (XR872AT): .711" x 1.102" x .184" (PCB = .040"), open-sky rear u.FL clearance!
+    # Lower Camera Board (XR872AT): .711" x 1.102" x .184" (PCB = .040"), open-sky rear u.FL + full-width underside ZIF/ribbon clearance!
     cam_pcb_wid_y_mm: float = 18.059          # .711"
     cam_pcb_len_x_mm: float = 27.991          # 1.102"
     cam_pcb_max_h_mm: float = 4.674           # .184" thickest component height
     cam_pcb_thick_mm: float = 1.016           # .040" bare board thickness
     cam_pcb_center_x_mm: float = 4.50         # Spans X = -9.50 .. +18.50 mm (rear u.FL at X=-7.0 is 100% open to sky!)
-    cam_pcb_shelf_z_mm: float = 2.35          # 0.45 mm above Z=1.90 X-ribs -> 7.98 mm vertical air gap below FC board!
+    cam_pcb_shelf_z_mm: float = 5.15          # 3.95 mm (.156") unobstructed bottom clearance over Z=1.20 pocket for underside white ZIFs!
 
     # Upper Motor Controller Board (XQ-LS-X68RX): .990" x 1.940" x .409" (PCB = .036") — ROTATED 180 DEG (+X = JST, -X = ANT/LED)!
     fc_pcb_wid_y_mm: float = 25.146           # .990"
@@ -130,7 +130,7 @@ class DonorHardwareConfig:
     fc_pcb_thick_mm: float = 0.914            # .036" bare board thickness
     fc_pcb_hole_dia_mm: float = 1.600         # .063" through-hole diameter (8x)
     fc_pcb_center_x_mm: float = -1.50         # Spans X = -26.14 (ANT/LED rear) .. +23.14 mm (JST front) inside [-34.5, +31.5]
-    fc_pcb_shelf_z_mm: float = 11.35          # +2.00 mm higher -> 7.98 mm above cam PCB & 5.25 mm above integrated belly cam bezel!
+    fc_pcb_shelf_z_mm: float = 11.50          # 5.33 mm (.210") above cam PCB & 5.40 mm above integrated belly cam bezel!
     # Fit-tested & homography-verified (dx, dy) offsets (mm) of the 8x .063" holes relative to FC board center
     # in 180-deg rotated stock orientation (+X = white JST front, -X = ANT/LED rear, +Y = Port 28-61/GCDV edge, -Y = Stbd -B+ edge),
     # with longitudinal pair-to-pair distance increased another +.010" (+0.26 mm -> 21.22 mm inner-to-inner, 26.57 mm center-to-center):

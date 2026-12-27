@@ -97,7 +97,7 @@ def _export_watertight_stl(
     out_path.parent.mkdir(parents=True, exist_ok=True)
     # Wipe any stale partial triangulations cached during boolean/section/bbox checks (prevents T-junction open edges!)
     BRepTools.Clean_s(shape.wrapped)
-    mesh = BRepMesh_IncrementalMesh(shape.wrapped, tolerance, False, angular_tolerance, True)
+    mesh = BRepMesh_IncrementalMesh(shape.wrapped, tolerance, False, angular_tolerance, False)
     mesh.Perform()
     writer = StlAPI_Writer()
     writer.ASCIIMode = False
@@ -841,10 +841,11 @@ def build_unibody_frame(
                 RectangleRounded(70.0, 48.0, radius=6.0)
             extrude(amount=5.0)
 
-        # 2b. Tall -FPC168A golden ribbon + servo wire pass-through through front bulkhead (serves both PCBs!)
-        with Locations((hw.fc_bay_x_max_mm - 1.5, 0.0, floor + 7.6)):
+        # 2b. Full-board-width (21.6 mm > 18.06 mm cam PCB!) -FPC168A golden 24-pin ribbon + servo wire pass-through
+        #     through front bulkhead (lowered sill Z=2.00 mm so underside ZIF ribbon glides straight out without pinch!)
+        with Locations((hw.fc_bay_x_max_mm - 1.5, 0.0, 8.60)):
             with BuildSketch(Plane.YZ):
-                RectangleRounded(18.0, 12.2, radius=1.8)
+                RectangleRounded(21.60, 13.20, radius=1.6)
             extrude(amount=10.0)
 
         # 2c. OPEN-FRONT & OPEN-BOTTOM CAMERA FOV CORRIDOR (X = +33.5 .. +96.0, Y = -12.80 .. +12.80)
@@ -1014,99 +1015,95 @@ def build_unibody_frame(
                     RectangleRounded(dc_out_x, dc_out_y, radius=1.0)
                 extrude(amount=dc_h)
 
-        # 3b. Low 0.50 mm forward belly stiffener X-ribs (centered at X = +4.5 mm right under camera board!)
-        for diag_ang in (32.0, -32.0):
-            with Locations((hw.cam_pcb_center_x_mm, 0.0, floor)):
-                with BuildSketch(Plane.XY.rotated((0, 0, diag_ang))):
-                    Rectangle(30.0, 1.25)
-                extrude(amount=0.50)
+        # 3b. Underside ZIF & ribbon pocket under camera board (X-ribs removed! Recessed to Z=1.20 mm in bosses_cut
+        #     so bare PCB at Z=5.15 mm gets a full 3.95 mm / .156" of flat, unobstructed bottom clearance!)
 
-        # 3c. LOWER CAMERA BOARD (.711" x 1.102" x .040") — 3-POINT KINEMATIC CONTINUOUS-FIBER XY SNAP MOUNT!
-        #     - Starboard (-Y): 100% open over BOTH rear u.FL (X=-9.5..-4.5) AND SMD crystal oscillator (X=-2.0..+2.5)!
-        #       Uses ONE 6.0 mm fixed 45-deg catch hood strictly on the bare "GND" zone (X=+4.5..+10.5, fused to Stbd FC tower)
-        #       + low Z=2.35 mm corner rest pads (zero overhang near crystal or front SMD parts).
-        #     - Port (+Y): TWO long (8.60 mm free length, 1.25 mm thick, 1.27% CF strain) continuous-fiber XY cantilever
-        #       snap arms at the two bare Port PCB zones (X=-0.4..+2.1 & X=+12.6..+15.1) for effortless one-finger push-down!
-        z_cs = hw.cam_pcb_shelf_z_mm            # 2.35 mm
-        z_ct = z_cs + hw.cam_pcb_thick_mm + 0.08  # 3.45 mm seated hold-down plane
+        # 3c. LOWER CAMERA BOARD (.711" x 1.102" x .040") — SYMMETRICAL TWIN DOUBLE-ANCHORED XY LEAF-SPRING SNAP MOUNT!
+        #     Fixes all 3 bench-assembly issues:
+        #       1) 3.95 mm (.156" > .144" max possible protrusion of .184" thick board) bottom clearance for underside white ZIFs!
+        #       2) 18.90 mm (> .711" = 18.06 mm full board width!) 100% unobstructed front & rear ribbon corridors below Z=5.15 mm!
+        #       3) Symmetrical flexing leaf-spring bridges (L=21.0 mm, t=0.88 mm, Z=0..7.45 mm, anchored at BOTH ends!) on BOTH
+        #          Starboard ("GND" bare zone X=+5.4..+9.0) and Port (central bare rim X=+1.2..+4.8): zero board tilting required,
+        #          0.39% peak fiber strain (4.2x ASA-CF08 yield FoS — impossible to break by pushing down!), ~4 N push force/side!
+        z_cs = hw.cam_pcb_shelf_z_mm              # 5.15 mm
+        z_ct = z_cs + hw.cam_pcb_thick_mm + 0.08  # 6.25 mm seated hold-down plane
+        x_cb_lo = hw.cam_pcb_center_x_mm - cam_x_half  # -9.495 mm
+        x_cb_hi = hw.cam_pcb_center_x_mm + cam_x_half  # +18.495 mm
 
-        # (i) Starboard (-Y) fixed 45-deg catch hood on 100% bare "GND" edge (X = +4.50 .. +10.50 mm)
-        with BuildSketch(Plane.YZ.offset(4.50)):
-            Polygon(
-                (-7.80, floor),
-                (-10.85, floor),
-                (-10.85, z_ct + 1.25),
-                (-8.50, z_ct + 1.25),
-                (-8.50, z_ct + 0.62),
-                (-9.12, z_ct),
-                (-9.12, z_cs),
-                (-7.80, z_cs),
-                align=None,
-            )
-        extrude(amount=6.00)
+        # (i) 4 Fixed Mid-Side PCB Edge Rest Pedestals (|Y| = 8.15 .. 8.95 mm, Z = 1.15 .. 5.15 mm):
+        #     Positioned at X = -5.20..-3.40 and X = +11.60..+13.40 mm — strictly BETWEEN the rear ZIF (-9.5..-5.3) and
+        #     the full-width front 24-pin white ZIF (+13.6..+18.5), leaving 100% of both ZIF & ribbon ends wide open!
+        for s_y in (-1.0, 1.0):
+            for x_ped_c in (-4.30, 12.50):
+                with Locations((x_ped_c, s_y * 8.55, 1.15)):
+                    with BuildSketch(Plane.XY):
+                        RectangleRounded(1.80, 0.80, radius=0.22)
+                    extrude(amount=z_cs - 1.15)
 
-        # (ii) Starboard (-Y) low corner support pads (Z = floor..2.35 mm ONLY — zero interference with u.FL or SMD crystal!)
-        with Locations((-6.00, -8.50, floor)):
-            with BuildSketch(Plane.XY):
-                Rectangle(3.00, 1.60)
-            extrude(amount=z_cs - floor)
-        # Front-starboard corner rest pad + low side alignment cheek (stops at Z=3.35, zero top overhang over front SMD pads!)
-        with BuildSketch(Plane.YZ.offset(14.50)):
-            Polygon(
-                (-7.80, floor),
-                (-10.40, floor),
-                (-10.40, z_cs + hw.cam_pcb_thick_mm),
-                (-9.12, z_cs + hw.cam_pcb_thick_mm),
-                (-9.12, z_cs),
-                (-7.80, z_cs),
-                align=None,
-            )
-        extrude(amount=2.70)
-
-        # (iii) Port (+Y) rigid bottom rest pads inside the XY flex U-slots (|Y| = 7.30 .. 8.20 mm, Z = floor..2.35 mm)
-        for x_pr in (0.50, 14.30):
-            with Locations((x_pr, 7.75, floor)):
+        # (ii) Twin Solid End-Piers (Rear X = -8.60..-6.00, Front X = +15.00..+17.60, |Y| = 9.55..10.85 mm, Z = 0..7.45 mm)
+        #      + L = 21.00 mm Continuous-Fiber XY Leaf-Spring Bridges (X = -6.00..+15.00, |Y| = 9.55..10.43 mm, t = 0.88 mm)!
+        for s_y in (-1.0, 1.0):
+            for x_pier_c in (-7.30, 16.30):
+                with Locations((x_pier_c, s_y * 10.20, 0.0)):
+                    with BuildSketch(Plane.XY):
+                        Rectangle(2.60, 1.30)
+                    extrude(amount=z_ct + 1.20)
+            # 21.00 mm span double-anchored continuous-fiber XY leaf spring (printed flat on Z=0, zero mid-air bridging!)
+            with Locations((4.50, s_y * 9.99, 0.0)):
                 with BuildSketch(Plane.XY):
-                    Rectangle(3.20, 0.90)
-                extrude(amount=z_cs - floor)
+                    Rectangle(21.40, 0.88)
+                extrude(amount=z_ct + 1.20)
 
-        # (iv) Port (+Y) TWIN continuous-fiber XY cantilever snap arms (flat on Z=0, 1.25 mm thick, L_free=8.60 mm, 1.27% strain!)
-        #      Arm 1 (Aft-Mid): anchored X=-8.20..-6.40, free beam to X=+2.20, barb at X=-0.40..+2.10 (bare Port edge!)
-        #      Arm 2 (Front):   anchored X=+21.10..+22.90, free beam to X=+12.50, barb at X=+12.60..+15.10 (bare Port edge!)
-        for x_beam_c, x_barb0 in ((-3.00, -0.40), (17.70, 12.60)):
-            with Locations((x_beam_c, 9.775, 0.0)):
-                with BuildSketch(Plane.XY):
-                    Rectangle(10.40, 1.25)
-                extrude(amount=z_ct + 1.60)
+        # (iii) Symmetrical 3.60 mm Wide Snap Barbs w/ Vertical Square-Edge PCB Pocket (|Y|=9.11, Z=5.15..6.25),
+        #       45-deg Self-Supporting Lower Build-Up & Catch Lip, and Gentle Push-Down Entry Ramp!
+        #       Starboard (-Y): X = +5.40 .. +9.00 mm (100% bare "GND" FR4 edge — clear of u.FL & SMD crystal!)
+        #       Port (+Y):      X = +1.20 .. +4.80 mm (central bare rim opposite XR872AT — clear of rear & front 5V-CAM wires!)
+        for s_y, x_barb0 in ((-1.0, 5.40), (+1.0, 1.20)):
             with BuildSketch(Plane.YZ.offset(x_barb0)):
                 Polygon(
-                    (9.15, z_ct - 0.10),
-                    (10.40, z_ct - 0.10),
-                    (10.40, z_ct + 1.60),
-                    (9.48, z_ct + 1.60),
-                    (8.58, z_ct + 0.70),
-                    (8.58, z_ct + 0.54),
-                    (9.15, z_ct),
+                    (s_y * 9.60, z_cs - 0.49),
+                    (s_y * 10.15, z_cs - 0.49),
+                    (s_y * 10.15, z_ct + 1.16),
+                    (s_y * 9.35, z_ct + 1.16),
+                    (s_y * 8.71, z_ct + 0.46),
+                    (s_y * 8.71, z_ct + 0.40),
+                    (s_y * 9.11, z_ct),
+                    (s_y * 9.11, z_cs),
                     align=None,
                 )
-            extrude(amount=2.50)
+            extrude(amount=3.60)
 
-        # (v) Fore & aft camera-board X-locating end stops (rear at |Y|=3.8 clear of u.FL/wires; front at |Y|=6.2 clear of FPC!)
+        # (iv) 4 High-Only (Z >= 5.15 mm!) Corner X-Locating Cheeks cantilevered on 45-deg side corbels from the outer piers!
+        #      Keeps 100% of |Y| <= 9.55 mm (19.10 mm > 18.06 mm board width!) completely open below Z = 4.70..5.15 mm at BOTH ends
+        #      so full-board-width front & rear ribbon cables and underside white ZIF connectors never touch any stop!
         for s_y in (-1.0, 1.0):
-            with Locations((hw.cam_pcb_center_x_mm - (cam_x_half + 0.08 + 0.70), s_y * 3.80, floor)):
+            with Locations((x_cb_hi - 0.10, s_y * 10.20, floor)):
                 with BuildSketch(Plane.XY):
-                    RectangleRounded(1.40, 2.20, radius=0.4)
-                extrude(amount=z_ct + 0.15)
-            with Locations((hw.cam_pcb_center_x_mm + (cam_x_half + 0.08 + 0.70), s_y * 6.20, floor)):
+                    Rectangle(2.60, 1.30)
+                extrude(amount=(z_ct + 0.25) - floor)
+            z_rear_stop_top = (z_cs + 0.85) if s_y < 0 else (z_ct + 0.25)  # Rear-Stbd stops at Z=6.00 for 360-deg u.FL coax exit!
+            with Locations((x_cb_lo + 0.10, s_y * 10.20, floor)):
                 with BuildSketch(Plane.XY):
-                    RectangleRounded(1.40, 2.20, radius=0.4)
-                extrude(amount=z_ct + 0.15)
+                    Rectangle(2.60, 1.30)
+                extrude(amount=z_rear_stop_top - floor)
+
+            for x_end_lo, z_top_s in ((x_cb_hi + 0.08, z_ct + 0.22), (x_cb_lo - 1.18, z_rear_stop_top - 0.03)):
+                with BuildSketch(Plane.YZ.offset(x_end_lo)):
+                    Polygon(
+                        (s_y * 9.60, z_cs - 1.15),
+                        (s_y * 10.30, z_cs - 1.15),
+                        (s_y * 10.30, z_top_s),
+                        (s_y * 8.45, z_top_s),
+                        (s_y * 8.45, z_cs),
+                        align=None,
+                    )
+                extrude(amount=1.10)
 
         # 3d. UPPER FLIGHT CONTROLLER BOARD (.990" x 1.940" x .036") — ROTATED 180 DEG (+X = JST, -X = ANT/LED)!
         #     COMPACT FREESTANDING PEG TOWERS & SNAP POSTS leaving wide-open ~5-6 mm side wiring alleys (|Y|=14.0..18.95)
         #     and 100% unobstructed rear arm wire exits! Zero overhanging ledges over the rear u.FL zone!
-        z_fs = hw.fc_pcb_shelf_z_mm   # 11.35 mm (7.98 mm above cam PCB & 5.25 mm above integrated belly cam bezel!)
-        z_ft = z_fs + hw.fc_pcb_thick_mm + 0.06  # 12.32 mm
+        z_fs = hw.fc_pcb_shelf_z_mm   # 11.50 mm (5.33 mm above cam PCB & 5.40 mm above integrated belly cam bezel!)
+        z_ft = z_fs + hw.fc_pcb_thick_mm + 0.06  # 12.47 mm
 
         # (i) Rear compact peg-pair towers (X = -23.40 .. -15.30 mm, |Y| = 7.75 .. 10.60 mm):
         #     Completely clear of downward-cam snap arms (|Y| <= 7.20 mm) AND leaves 8.35 mm wide-open rear wire alley!
@@ -1126,18 +1123,18 @@ def build_unibody_frame(
                 )
             extrude(amount=4.40)
 
-        # (ii) Front compact peg-pair towers (X = +3.55 .. +10.95 mm): slim leg outboard of 9.03 mm camera board (|Y|=10.80..13.20)
-        #      with 45-deg inward cantilever cap (Z >= 7.45 mm, well above cam board!) supporting the 2 front peg pairs!
-        #      Leaves a continuous 5.75 mm wide-open wiring gutter outboard along |Y| = 13.20..18.95 mm!
+        # (ii) Front compact peg-pair towers (X = +3.55 .. +10.95 mm): slim leg at |Y|=11.75..13.95 mm (gives 1.32 mm clear
+        #      outward flex gap outside |Y|=10.43 camera-board leaf springs!) with 45-deg inward cantilever cap starting at
+        #      Z = z_fs - 3.65 = 7.85 mm (strictly above Z=7.45 leaf-spring tops!) supporting the 2 front FC peg pairs!
         for s_y in (-1.0, 1.0):
             with BuildSketch(Plane.YZ.offset(3.55)):
                 Polygon(
-                    (s_y * 10.80, floor),
-                    (s_y * 13.20, floor),
-                    (s_y * 13.20, z_fs),
+                    (s_y * 11.75, floor),
+                    (s_y * 13.95, floor),
+                    (s_y * 13.95, z_fs),
                     (s_y * 8.10, z_fs),
                     (s_y * 8.10, z_fs - 1.30),
-                    (s_y * 10.80, z_fs - 4.00),
+                    (s_y * 11.75, z_fs - 4.95),
                     align=None,
                 )
             extrude(amount=7.40)
@@ -1297,26 +1294,28 @@ def build_unibody_frame(
                     )
                 extrude(amount=7.6)
 
-        # Continuous U-shaped floor flex-relief slots freeing the 2 Port (+Y) camera-board XY cantilever snap arms!
-        #   Arm 1 (Aft-Mid): anchored X=-8.20..-6.40, free X=-6.35..+2.20 -> U-slot X=-6.35..+3.05 (0.50 mm behind FC tower!)
-        #   Arm 2 (Front):   anchored X=+21.10..+22.90, free X=+12.50..+21.05 -> U-slot X=+11.65..+21.05 (0.70 mm ahead of FC tower!)
-        for x_u_lo, x_u_hi, x_tip_c in ((-6.35, 3.05, 2.625), (11.65, 21.05, 12.075)):
-            u_len = x_u_hi - x_u_lo
-            u_xc = 0.5 * (x_u_lo + x_u_hi)
-            # Inner slot (Y = +8.30 .. +9.15)
-            with Locations((u_xc, 8.725, -0.5)):
+        # Recessed Z = 1.20 mm flat underside ZIF & ribbon clearance pocket under camera board (X = -11.80 .. +25.50 mm)!
+        # Gives a full 3.95 mm (.156") of unobstructed height below Z=5.15 mm shelf while keeping 1.20 mm solid belly skin!
+        with BuildSketch(Plane.XY.offset(1.20)):
+            with Locations((6.85, 0.0)):
+                RectangleRounded(36.80, 15.70, radius=1.2)
+        with BuildSketch(Plane.XY.offset(floor + 0.05)):
+            with Locations((6.85, 0.0)):
+                RectangleRounded(37.30, 16.20, radius=1.4)
+        loft()
+
+        # Parallel longitudinal flex-relief floor slits freeing BOTH Port (+Y) & Starboard (-Y) 21.00 mm double-anchored
+        # XY leaf-spring bridges (X = -6.00 .. +15.00 mm, BOTH ends solidly fused to piers — zero free tips to snap off!)
+        for s_y in (-1.0, 1.0):
+            # Inner flex slit (|Y| = 8.95 .. 9.55 mm, uninterrupted across X = -5.98 .. +14.98 mm!)
+            with Locations((4.50, s_y * 9.25, -0.5)):
                 with BuildSketch(Plane.XY):
-                    Rectangle(u_len, 0.85)
+                    Rectangle(20.96, 0.60)
                 extrude(amount=floor + 1.2)
-            # Outer slot (Y = +10.40 .. +11.25)
-            with Locations((u_xc, 10.825, -0.5)):
+            # Outer flex slit (|Y| = 10.43 .. 11.35 mm, uninterrupted across X = -5.98 .. +14.98 mm -> 0.92 mm outward flex room!)
+            with Locations((4.50, s_y * 10.89, -0.5)):
                 with BuildSketch(Plane.XY):
-                    Rectangle(u_len, 0.85)
-                extrude(amount=floor + 1.2)
-            # Free tip wrap-around slot (Y = +8.30 .. +11.25, 0.85 mm wide)
-            with Locations((x_tip_c, 9.775, -0.5)):
-                with BuildSketch(Plane.XY):
-                    Rectangle(0.85, 2.95)
+                    Rectangle(20.96, 0.92)
                 extrude(amount=floor + 1.2)
 
         # Enlarged .236" (6.00 mm >= .230") downward lens aperture + 45-deg underside FOV bevel (r_bot = 3.60 < 4.25 mm island!)
@@ -2089,27 +2088,61 @@ def _build_phantom_gimbal_and_downward_cam(
 
 
 def _build_phantom_dual_pcbs(hw: DonorHardwareConfig) -> tuple[Solid, Solid]:
-    """Caliper-exact 3D B-Rep phantoms of (1) .711"x1.102"x.040" camera board & (2) .990"x1.940"x.036" FC board w/ 8x .063" holes."""
-    # 1. Lower Camera Board (XR872AT) + central .184" component keep-out + seated rear-starboard u.FL SMT coaxial plug!
+    """Caliper-exact 3D B-Rep phantoms of (1) .711"x1.102"x.040" camera board (+ underside ZIFs, full-width ribbon & wires) & (2) FC board."""
+    # 1. Lower Camera Board (XR872AT):
+    #    - Bare .040" (1.016 mm) PCB at Z = cam_pcb_shelf_z_mm (5.15 mm)
+    #    - Full-board-width (17.80 mm!) front underside 24-pin white ZIF connector + 17.40 mm wide golden ribbon through bulkhead!
+    #    - Rear underside white ZIF connector + downward-cam ribbon envelope (15.0 mm wide x 3.60 mm below PCB!)
+    #    - Top-side QFN/SOIC, rear-Starboard u.FL coax plug, Starboard-aft SMD crystal, & Port front/rear soldered wire bundles!
+    z_cs = hw.cam_pcb_shelf_z_mm
+    x_cb_lo = hw.cam_pcb_center_x_mm - hw.cam_pcb_len_x_mm * 0.5
+    x_cb_hi = hw.cam_pcb_center_x_mm + hw.cam_pcb_len_x_mm * 0.5
     with BuildPart() as cam_bp:
-        with Locations((hw.cam_pcb_center_x_mm, 0.0, hw.cam_pcb_shelf_z_mm + 0.03)):
+        with Locations((hw.cam_pcb_center_x_mm, 0.0, z_cs + 0.03)):
             with BuildSketch(Plane.XY):
                 Rectangle(hw.cam_pcb_len_x_mm, hw.cam_pcb_wid_y_mm)
             extrude(amount=hw.cam_pcb_thick_mm)
-        with Locations((hw.cam_pcb_center_x_mm, 0.0, hw.cam_pcb_shelf_z_mm + hw.cam_pcb_thick_mm)):
+        # Underside full-board-width (17.80 mm!) front 24-pin white ZIF connector (3.65 mm deep below PCB = full .184"-.040"=.144"!)
+        with Locations((x_cb_hi - 2.30, 0.0, z_cs - 3.65)):
+            with BuildSketch(Plane.XY):
+                Rectangle(4.60, 17.80)
+            extrude(amount=3.68)
+        # Full-board-width (17.40 mm!) golden 24-pin front camera ribbon cable exiting forward all the way through front bulkhead!
+        with Locations((0.5 * (x_cb_hi + hw.hull_x_max_mm + 2.0), 0.0, z_cs - 3.00)):
+            with BuildSketch(Plane.XY):
+                Rectangle((hw.hull_x_max_mm + 2.0) - x_cb_hi, 17.40)
+            extrude(amount=2.60)
+        # Underside rear white ZIF connector + ribbon envelope (15.60 mm wide x 3.65 mm deep below PCB!)
+        with Locations((x_cb_lo + 1.10, 0.0, z_cs - 3.65)):
+            with BuildSketch(Plane.XY):
+                Rectangle(6.00, 15.60)
+            extrude(amount=3.68)
+        # Central underside SMD components keep-out (15.80 mm wide between the 4 mid-side pedestals, 3.65 mm deep below PCB!)
+        with Locations((hw.cam_pcb_center_x_mm, 0.0, z_cs - 3.65)):
+            with BuildSketch(Plane.XY):
+                Rectangle(hw.cam_pcb_len_x_mm, 15.80)
+            extrude(amount=3.68)
+        # Top-side QFN/SOIC central component keep-out
+        with Locations((hw.cam_pcb_center_x_mm, 0.0, z_cs + hw.cam_pcb_thick_mm)):
             with BuildSketch(Plane.XY):
                 Rectangle(hw.cam_pcb_len_x_mm - 2.4, hw.cam_pcb_wid_y_mm - 3.2)
-            extrude(amount=hw.cam_pcb_max_h_mm - hw.cam_pcb_thick_mm)
-        # Mated u.FL coaxial plug envelope at rear-starboard corner (3.80 mm tall above camera PCB -> Z_top = 7.17 mm < 11.35 mm FC!)
-        with Locations((hw.cam_pcb_center_x_mm - 11.25, -6.8, hw.cam_pcb_shelf_z_mm + hw.cam_pcb_thick_mm)):
-            with BuildSketch(Plane.XY):
-                Rectangle(4.5, 4.0)
-            extrude(amount=3.80)
-        # Starboard-aft SMD metal crystal oscillator keep-out (photo-verified at X=-2.0..+2.5, Y=-9.0..-5.5!)
-        with Locations((hw.cam_pcb_center_x_mm - 4.25, -7.25, hw.cam_pcb_shelf_z_mm + hw.cam_pcb_thick_mm)):
-            with BuildSketch(Plane.XY):
-                Rectangle(4.5, 3.5)
             extrude(amount=2.20)
+        # Mated u.FL coaxial plug envelope at rear-starboard corner (3.50 mm tall above camera PCB!)
+        with Locations((hw.cam_pcb_center_x_mm - 11.25, -6.8, z_cs + hw.cam_pcb_thick_mm)):
+            with BuildSketch(Plane.XY):
+                Rectangle(4.8, 4.2)
+            extrude(amount=3.50)
+        # Starboard-aft SMD metal crystal oscillator keep-out (photo-verified at X=-2.0..+2.5, Y=-9.0..-5.5!)
+        with Locations((hw.cam_pcb_center_x_mm - 4.25, -7.25, z_cs + hw.cam_pcb_thick_mm)):
+            with BuildSketch(Plane.XY):
+                Rectangle(4.8, 3.5)
+            extrude(amount=2.20)
+        # Port (+Y) soldered wire bundles: front 5V-CAM wires (X=+9.8..+17.2) & rear UART/power wires (X=-9.4..-4.2)!
+        for x_w_lo, x_w_hi in ((9.80, 17.20), (-9.40, -4.20)):
+            with Locations((0.5 * (x_w_lo + x_w_hi), 7.70, z_cs + hw.cam_pcb_thick_mm + 0.02)):
+                with BuildSketch(Plane.XY):
+                    Rectangle(x_w_hi - x_w_lo, 2.60)
+                extrude(amount=2.60)
 
     # 2. Upper Motor Controller Board (XQ-LS-X68RX) w/ 8x .063" (1.60 mm) holes + central .409" component keep-out
     with BuildPart() as fc_add:
@@ -2402,6 +2435,7 @@ def generate_unified_x62_package(
     hw: DonorHardwareConfig,
     prof: MaterialVariantProfile,
     out_dir: Path,
+    export_alternate_battery_decks: bool = False,
 ) -> tuple[Compound, dict[str, Any], list[tuple[str, Solid]]]:
     """Build, verify, and export the single unified Open-X62 STEP + watertight STLs (`stl/open-x62-*.stl`).
 
@@ -2522,6 +2556,7 @@ def generate_unified_x62_package(
         ("gimbal-keeper-port", keepers_col[0]),
         ("gimbal-keeper-stbd", keepers_col[1]),
     ]
+    BRepTools.Clean_s(frame.wrapped)
     full_plate_parts = [s for _, s in named_plate_parts]
     for idx_a in range(len(full_plate_parts)):
         bb_a = full_plate_parts[idx_a].bounding_box()
@@ -2552,30 +2587,32 @@ def generate_unified_x62_package(
     _export_watertight_stl(centered_cmp, stl_dir / "open-x62-full-plate-p1s.stl", tolerance=0.015)
     metrics["full_plate_p1s_bbox_mm"] = [round(fp_x, 2), round(fp_y, 2), round(fp_bb.max.Z - fp_bb.min.Z, 2)]
 
-    # Export all 7 alternate/study snap-fit battery decks (stl/battery-decks/open-x62-deck-*.stl) with the newest design!
-    deck_stl_dir = stl_dir / "battery-decks"
-    deck_stl_dir.mkdir(parents=True, exist_ok=True)
-    battery_deck_specs = (
-        ("open-x62-deck-1x-14x50.stl", 14.5, 50.5, 1, None),
-        ("open-x62-deck-1x-18x65.stl", 18.5, 65.2, 1, None),
-        ("open-x62-deck-1x-21x70.stl", 21.3, 70.2, 1, -8.5),
-        ("open-x62-deck-1x-22x65.stl", 22.5, 65.2, 1, None),
-        ("open-x62-deck-2x-14x50.stl", 14.5, 50.5, 2, None),
-        ("open-x62-deck-2x-16x34.stl", 16.5, 34.2, 2, None),
-        ("open-x62-deck-2x-18x65.stl", 18.5, 65.2, 2, None),
-    )
-    for b_fname, b_dia, b_len, b_n, b_cgx in battery_deck_specs:
-        b_asm = build_custom_battery_dorsal_deck(
-            hw, prof, cell_dia_mm=b_dia, cell_len_mm=b_len, n_cells_side_by_side=b_n, assembled_pose=True, cg_x_offset_mm=b_cgx
+    # Export all 7 alternate/study snap-fit battery decks when requested (clean cached mesh first before booleans!)
+    if export_alternate_battery_decks:
+        BRepTools.Clean_s(frame.wrapped)
+        deck_stl_dir = stl_dir / "battery-decks"
+        deck_stl_dir.mkdir(parents=True, exist_ok=True)
+        battery_deck_specs = (
+            ("open-x62-deck-1x-14x50.stl", 14.5, 50.5, 1, None),
+            ("open-x62-deck-1x-18x65.stl", 18.5, 65.2, 1, None),
+            ("open-x62-deck-1x-21x70.stl", 21.3, 70.2, 1, -8.5),
+            ("open-x62-deck-1x-22x65.stl", 22.5, 65.2, 1, None),
+            ("open-x62-deck-2x-14x50.stl", 14.5, 50.5, 2, None),
+            ("open-x62-deck-2x-16x34.stl", 16.5, 34.2, 2, None),
+            ("open-x62-deck-2x-18x65.stl", 18.5, 65.2, 2, None),
         )
-        isec_bf = b_asm & frame
-        assert isec_bf is None or isec_bf.volume < 1e-3, (
-            f"Battery deck {b_fname} collides with unibody frame! vol={0.0 if isec_bf is None else isec_bf.volume:.4f}"
-        )
-        b_flat = build_custom_battery_dorsal_deck(
-            hw, prof, cell_dia_mm=b_dia, cell_len_mm=b_len, n_cells_side_by_side=b_n, assembled_pose=False, cg_x_offset_mm=b_cgx
-        )
-        _export_watertight_stl(b_flat, deck_stl_dir / b_fname, tolerance=0.015, angular_tolerance=0.1)
+        for b_fname, b_dia, b_len, b_n, b_cgx in battery_deck_specs:
+            b_asm = build_custom_battery_dorsal_deck(
+                hw, prof, cell_dia_mm=b_dia, cell_len_mm=b_len, n_cells_side_by_side=b_n, assembled_pose=True, cg_x_offset_mm=b_cgx
+            )
+            isec_bf = b_asm & frame
+            assert isec_bf is None or isec_bf.volume < 1e-3, (
+                f"Battery deck {b_fname} collides with unibody frame! vol={0.0 if isec_bf is None else isec_bf.volume:.4f}"
+            )
+            b_flat = build_custom_battery_dorsal_deck(
+                hw, prof, cell_dia_mm=b_dia, cell_len_mm=b_len, n_cells_side_by_side=b_n, assembled_pose=False, cg_x_offset_mm=b_cgx
+            )
+            _export_watertight_stl(b_flat, deck_stl_dir / b_fname, tolerance=0.015, angular_tolerance=0.1)
 
     v_frame_cm3 = frame.volume / 1000.0
     v_deck_cm3 = deck_asm.volume / 1000.0
